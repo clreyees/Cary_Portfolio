@@ -68,11 +68,16 @@
          EDIT: 00 / HERO
          - Keep the second headline line short (one word): it sits beside
            the image on desktop. <em> sets the italic word.
-         - Hero image: replace assets/images/hero.webp (and hero-1200.webp).
+         - Hero image: replace assets/images/hero-3840.webp (4K, for large
+           and high-resolution screens), hero.webp (2400 wide) and
+           hero-1200.webp (phones). Keep width/height matching its shape.
            For a video, swap the <img> for:
            <video src="assets/video/hero.mp4" autoplay muted loop playsinline poster="assets/images/hero.webp"></video>
+         - "Contact me" opens the contact form (EDIT: CONTACT FORM, near the
+           end of this file). Any link with data-enquiry-open does the same.
          ================================================================= -->
     <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__spacer" data-hero-spacer>
       <div class="hero__stage" data-hero>
         <div class="hero__grid wrap">
 
@@ -91,10 +96,10 @@
             <div class="hero__media" data-hero-media>
               <div class="hero__media-inner" data-hero-media-inner>
                 <img src="assets/images/hero.webp"
-                     srcset="assets/images/hero-1200.webp 1200w, assets/images/hero.webp 2400w"
-                     sizes="100vw" width="2400" height="1500"
-                     alt="Afternoon light falling through an arched doorway onto a plaster floor"
-                     fetchpriority="high" decoding="async">
+                     srcset="assets/images/hero-1200.webp 1200w, assets/images/hero.webp 2400w, assets/images/hero-3840.webp 3840w"
+                     sizes="100vw" width="2400" height="1800"
+                     alt="Visitors in silhouette at a long, curved panoramic window in a dim gallery, looking out over palm trees"
+                     fetchpriority="high">
               </div>
             </div>
           </div>
@@ -103,7 +108,7 @@
             <p class="hero__sub">I build email, lifecycle and content programmes that turn attention into revenue.</p>
             <div class="hero__actions">
               <a class="btn btn--solid" href="#work">View work <span aria-hidden="true">&rarr;</span></a>
-              <a class="btn" href="assets/cv/cary-reyes-cv.pdf" download>Download CV</a>
+              <a class="btn" href="#contact" aria-haspopup="dialog" data-enquiry-open>Contact me</a>
               <div class="scroll-cue" aria-hidden="true">
                 <span class="label label--muted">Scroll</span>
                 <span class="scroll-cue__line"></span>
@@ -112,6 +117,7 @@
           </div>
 
         </div>
+      </div>
       </div>
 
       <!-- EDIT: stats. data-countup animates the number up from zero; remove it to keep the text static. -->
@@ -457,6 +463,66 @@
   </section>
 
   </main>
+
+  <!-- =================================================================
+       EDIT: CONTACT FORM (opens from "Contact me" in the hero)
+       Messages are emailed to you by Web3Forms (free, 250 a month):
+       1. Go to web3forms.com, enter your email address and create an
+          access key. It arrives in your inbox.
+       2. Paste it below in place of YOUR_ACCESS_KEY.
+       Until then, "Send" opens the visitor's own email app with their
+       details filled in, addressed to data-fallback-email.
+       ================================================================= -->
+  <dialog class="enquiry" id="enquiry" aria-labelledby="enquiry-title" data-enquiry data-lenis-prevent>
+    <div class="enquiry__inner">
+      <div class="enquiry__head">
+        <p class="label">Contact</p>
+        <button class="enquiry__close label" type="button" data-enquiry-close>Close</button>
+      </div>
+
+      <h2 class="enquiry__title" id="enquiry-title">Get in <em>touch</em>.</h2>
+
+      <form class="enquiry__form" action="https://api.web3forms.com/submit" method="POST" novalidate
+            data-enquiry-form data-fallback-email="your.email@example.com">
+        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
+        <input type="hidden" name="subject" value="New message from your portfolio">
+        <input type="hidden" name="from_name" value="Cary Reyes portfolio">
+        <input class="enquiry__trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
+
+        <p class="enquiry__lede">Leave your name and email, and a line about what you have in mind. I&rsquo;ll get back to you.</p>
+
+        <div class="field">
+          <label class="label field__label" for="enquiry-name">Name</label>
+          <input class="field__input" id="enquiry-name" name="name" type="text" autocomplete="name" required autofocus
+                 aria-describedby="enquiry-name-error" data-error="Please enter your name.">
+          <p class="field__error" id="enquiry-name-error"></p>
+        </div>
+
+        <div class="field">
+          <label class="label field__label" for="enquiry-email">Email</label>
+          <input class="field__input" id="enquiry-email" name="email" type="email" autocomplete="email" required
+                 aria-describedby="enquiry-email-error" data-error="Please enter a valid email address, like name@company.com.">
+          <p class="field__error" id="enquiry-email-error"></p>
+        </div>
+
+        <div class="field">
+          <label class="label field__label" for="enquiry-message">Message <span class="field__optional">(optional)</span></label>
+          <textarea class="field__input field__input--area" id="enquiry-message" name="message" rows="4"></textarea>
+        </div>
+
+        <div class="enquiry__actions">
+          <button class="btn btn--solid" type="submit" data-enquiry-submit>Send message <span aria-hidden="true">&rarr;</span></button>
+          <p class="enquiry__status" role="status" data-enquiry-status></p>
+        </div>
+      </form>
+
+      <div class="enquiry__done" tabindex="-1" hidden data-enquiry-done>
+        <p class="enquiry__done-title" data-enquiry-done-title>Thank you.</p>
+        <p class="enquiry__done-text" data-enquiry-done-text>Your message is on its way. I&rsquo;ll be in touch soon.</p>
+        <button class="btn" type="button" data-enquiry-close>Close</button>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Motion libraries (free, from a CDN) and site script -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>

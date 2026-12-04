@@ -1056,6 +1056,157 @@ html.has-cursor button { cursor: none; }
 .notfound .display { margin: 40px 0; }
 
 
+/* 13b. Contact form (a panel that slides in from the right) --------------- */
+.enquiry {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(720px, 100%);
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+}
+.enquiry::backdrop { background: rgba(17, 17, 17, 0.6); }
+
+.enquiry__inner {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 2.4vw, 28px) var(--gutter) clamp(40px, 6vh, 72px);
+}
+
+.enquiry__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-top: 4px;
+  border-top: 1px solid var(--rule);
+}
+.enquiry__close {
+  min-height: 44px;
+  padding-left: 16px;
+  transition: color 0.35s;
+}
+.enquiry__close:hover { color: var(--accent); }
+
+.enquiry__title {
+  margin: clamp(28px, 6vh, 64px) 0 clamp(20px, 3.5vh, 36px);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(56px, 7.4vw, 112px);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+}
+
+.enquiry__form {
+  display: grid;
+  gap: clamp(22px, 3.4vh, 36px);
+}
+.enquiry__lede { max-width: 30em; }
+.enquiry__trap { display: none !important; }
+
+.field { display: grid; gap: 4px; }
+.field__label { transition: color 0.3s; }
+.field__optional { color: var(--muted); }
+.field:focus-within .field__label { color: var(--accent); }
+
+.field__input {
+  width: 100%;
+  margin: 0;
+  padding: 8px 0 12px;
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--muted);
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.field__input--area {
+  min-height: 7.5em;
+  resize: vertical;
+}
+.field__input:focus {
+  outline: none;
+  border-bottom-color: var(--ink);
+  box-shadow: inset 0 -1px 0 var(--ink);
+}
+.field__input:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  box-shadow: inset 0 0 0 1000px var(--paper);
+}
+.field__input:-webkit-autofill:focus {
+  box-shadow: inset 0 -1px 0 var(--ink), inset 0 0 0 1000px var(--paper);
+}
+.field.is-invalid .field__label { color: var(--accent); }
+.field.is-invalid .field__input {
+  border-bottom-color: var(--accent);
+  box-shadow: inset 0 -1px 0 var(--accent);
+}
+.field__error {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--accent);
+}
+.field__error:empty { display: none; }
+
+.enquiry__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 4px;
+}
+.enquiry__actions .btn[aria-disabled="true"] { opacity: 0.6; cursor: progress; }
+.enquiry__form[hidden] { display: none; }
+.enquiry__status {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.enquiry__status.is-error { color: var(--accent); }
+
+.enquiry__done {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  outline: none;
+}
+.enquiry__done[hidden] { display: none; }
+.enquiry__done-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lede);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.enquiry__done-text { max-width: 30em; }
+.enquiry__done-text a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* The custom cursor sits under the panel, so use the normal cursor inside it */
+html.has-cursor .enquiry { cursor: auto; }
+html.has-cursor .enquiry a,
+html.has-cursor .enquiry button { cursor: pointer; }
+html.has-cursor .enquiry .field__input { cursor: text; }
+html.is-enquiry-open { overflow: hidden; }
+html.is-enquiry-open .cursor { opacity: 0; }
+
+@media (max-width: 640px) {
+  .enquiry { border-left: 0; }
+}
+
+
 /* 14. Motion states -------------------------------------------------------- */
 
 /* Hero intro runs in CSS so the first paint never waits for a script */
@@ -1086,6 +1237,20 @@ html.has-cursor button { cursor: none; }
 /* Hairlines draw in when their section arrives (class added by main.js) */
 .is-motion .section-head:not(.is-in)::before { transform: scaleX(0); }
 
+/* Contact panel: slides in, contents rise in turn; slides out on close */
+.enquiry[open] { animation: panelIn 0.9s var(--ease-expo) both; }
+.enquiry[open]::backdrop { animation: fadeIn 0.6s ease both; }
+.enquiry[open] .enquiry__inner > :not(form),
+.enquiry[open] .enquiry__form > :not([type="hidden"]) { animation: fadeUp 1s var(--ease-expo) both; }
+.enquiry[open] .enquiry__title { animation-delay: 0.12s; }
+.enquiry[open] .enquiry__form > :nth-child(5) { animation-delay: 0.18s; }
+.enquiry[open] .enquiry__form > :nth-child(6) { animation-delay: 0.22s; }
+.enquiry[open] .enquiry__form > :nth-child(7) { animation-delay: 0.26s; }
+.enquiry[open] .enquiry__form > :nth-child(8) { animation-delay: 0.3s; }
+.enquiry[open] .enquiry__form > :nth-child(9) { animation-delay: 0.34s; }
+.enquiry.is-closing { animation: panelOut 0.45s var(--ease-inout) both; }
+.enquiry.is-closing::backdrop { animation: fadeOut 0.45s ease both; }
+
 @keyframes lineUp {
   from { transform: translate3d(0, 105%, 0); }
   to { transform: translate3d(0, 0, 0); }
@@ -1114,6 +1279,17 @@ html.has-cursor button { cursor: none; }
   from { opacity: 0; }
   to { opacity: 1; }
 }
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+@keyframes panelIn {
+  from { transform: translate3d(100%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes panelOut {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(100%, 0, 0); }
+}
 
 
 /* 15. Reduced motion -------------------------------------------------------
@@ -1130,6 +1306,11 @@ html.has-cursor button { cursor: none; }
   .hero__media video { animation: none; }
   .hero__media-inner { transform: none; }
   .scroll-cue__line::after { animation: none; transform: none; }
+
+  .enquiry[open] { animation: fadeIn 0.3s ease both; }
+  .enquiry.is-closing { animation: fadeOut 0.2s ease both; }
+  .enquiry[open] .enquiry__inner > :not(form),
+  .enquiry[open] .enquiry__form > :not([type="hidden"]) { animation: none; }
 
   .marquee.is-ready .marquee__track { animation: none; }
   .marquee__track { width: auto; padding-inline: var(--gutter); }

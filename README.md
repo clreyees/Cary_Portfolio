@@ -22,7 +22,8 @@ Search the project for these and swap them for the real thing:
 
 | Find | Where | Replace with |
 | --- | --- | --- |
-| `your.email@example.com` | `index.html` and every file in `work/` | Your email address (it appears twice per file: the link and the visible text) |
+| `your.email@example.com` | `index.html` and every file in `work/` | Your email address (the link and the visible text in each file; `index.html` also has it on the contact form) |
+| `YOUR_ACCESS_KEY` | contact form, near the end of `index.html` | Your free Web3Forms access key, so messages reach your inbox (see "Contact form" below) |
 | `assets/cv/cary-reyes-cv.pdf` | the file itself | Your CV, saved under the same name |
 | `Year` | Selected Work cards and case pages | The real years |
 | `2024` (Breakthrough Global) | card and case page | Check this is the right year |
@@ -48,6 +49,20 @@ All content lives in the HTML. Every editable block starts with a comment that b
 - **Use logos in the marquee.** Replace a name with `<li class="marquee__item"><img class="marquee__logo" src="assets/images/logos/brand.svg" alt="Brand"></li>`.
 - **Pull quote.** One per page, inside `<figure class="pullquote">`. To credit someone, add `<figcaption class="label">Name, Role</figcaption>` after the `</blockquote>`.
 
+### Contact form
+
+"Contact me" in the hero opens a panel where visitors leave their name, email and an optional message. Name and email are required, and the email address is checked before anything is sent.
+
+To have messages emailed to you (free, up to 250 a month, no account or card needed):
+
+1. Go to [web3forms.com](https://web3forms.com), enter your email address and create an access key. It arrives in your inbox.
+2. In `index.html`, search for `YOUR_ACCESS_KEY` and paste your key in its place. The key is designed to sit in public HTML, so this is safe.
+3. Publish, then send yourself a test message. Check your spam folder for the first one.
+
+Until the key is in, "Send message" opens the visitor's own email app with their name, email and message filled in, addressed to the `data-fallback-email` on the form.
+
+The wording of the panel (heading, intro, labels, error messages and the thank-you note) is all in the `EDIT: CONTACT FORM` block in `index.html`. To open the form from another link or button, add `data-enquiry-open` to it.
+
 ### Motion settings
 
 At the top of `js/main.js`:
@@ -72,13 +87,13 @@ const SETTINGS = {
 
 ## 3. Images
 
-The images included are quiet placeholder "light studies", there so you can see the layout with photography in place. Replace them with your own and update each `alt` text to describe the new image.
+The hero is your gallery photograph. The other images are quiet placeholder "light studies", there so you can see the layout with photography in place. Replace them with your own and update each `alt` text to describe the new image.
 
 Keep the same file names and you won't need to edit the HTML. Each image has a full-size file and a smaller one (`-600`, `-800` or `-1200`). Phones load the small one, so keep both.
 
 | File | Shape | Full / small width |
 | --- | --- | --- |
-| `hero.webp`, `hero-1200.webp` | 16:10 landscape | 2400 / 1200 |
+| `hero-3840.webp`, `hero.webp`, `hero-1200.webp` | 4:3 landscape | 3840 (4K) / 2400 / 1200 |
 | `portrait.webp`, `portrait-600.webp` | 3:4 portrait | 1200 / 600 |
 | `work-breakthrough-global`, `work-crm-02` (+ `-800`) | 4:3 landscape | 1600 / 800 |
 | `work-ooodles`, `work-crm-01` (+ `-600`) | 4:5 portrait | 1200 / 600 |
@@ -89,6 +104,8 @@ Keep the same file names and you won't need to edit the HTML. Each image has a f
 Convert photos to WebP for free at [squoosh.app](https://squoosh.app): resize, choose WebP, quality around 75, then download. AVIF works too if you change the file extensions in the HTML.
 
 If you only have one size of an image, delete that image's `srcset` attribute and point `src` at your file.
+
+**Hero sizes.** Big and high-resolution screens (a 4K monitor, a MacBook) load the 3840-wide file, ordinary laptops load the 2400 one, and phones load the 1200 one, so the 4K version costs mobile visitors nothing. If you change the photo's shape, update the `width` and `height` on the hero `<img>` to match (any pair with the same ratio works, such as 2400 and 1800 for 4:3).
 
 
 ## 4. Preview on your computer
@@ -164,9 +181,10 @@ It's also worth adding `<link rel="canonical" href="https://yourdomain.com/">` i
 - **Reduced motion.** If a visitor has "reduce motion" turned on, smooth scrolling, pinning and parallax are switched off and the marquee stops; content fades in simply. The work section becomes a grid.
 - **Mobile.** On screens under 900px wide the work section stacks vertically. The custom cursor only appears on devices with a mouse.
 - **Keyboard.** Every link has a visible focus ring, and tabbing through the work cards scrolls each one into view. The marquee has a Pause button.
+- **Contact form.** The panel is a native dialog: focus moves to the first field, stays inside the panel while it's open, and returns to the button when it closes (Escape, the Close button or a click outside). Errors are written out beside each field and read out by screen readers.
 - **If the CDN is unavailable,** the site still renders and works, just without motion.
 - **Lighthouse.** In testing, the home page scored 100 for performance, accessibility, best practices and SEO on desktop, and 92 for performance (100 for the rest) on mobile.
-- **Image sizes.** Keep new images light: under about 300KB for the hero and under about 150KB for the others.
+- **Image sizes.** Keep new images light: under about 300KB for each hero size and under about 150KB for the others.
 
 
 ## Credits

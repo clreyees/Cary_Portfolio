@@ -173,6 +173,186 @@
     el.focus({ preventScroll: true });
   }
 
+  // Contact form: a panel opened by any link or button with data-enquiry-open.
+  // Sends through Web3Forms once an access key is set in index.html. Until
+  // then, it opens the visitor's email app with their details filled in.
+  function initEnquiry() {
+    const dialog = $('[data-enquiry]');
+    if (!dialog || typeof dialog.showModal !== 'function') return; // links fall back to #contact
+    const form = $('[data-enquiry-form]', dialog);
+    const submit = $('[data-enquiry-submit]', dialog);
+    const status = $('[data-enquiry-status]', dialog);
+    const done = $('[data-enquiry-done]', dialog);
+    const doneTitle = $('[data-enquiry-done-title]', dialog);
+    const doneText = $('[data-enquiry-done-text]', dialog);
+    const required = $$('.field__input[required]', form);
+    const fallbackEmail = form.dataset.fallbackEmail || '';
+    const defaultDoneText = doneText.textContent;
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let closing = false;
+    let busy = false;
+
+    const emailLink = () => {
+      const a = document.createElement('a');
+      a.href = `mailto:${fallbackEmail}`;
+      a.textContent = fallbackEmail;
+      return a;
+    };
+
+    const setStatus = (text, isError = false, withEmail = false) => {
+      status.textContent = text;
+      if (withEmail && fallbackEmail) status.append(emailLink(), '.');
+      status.classList.toggle('is-error', isError);
+    };
+
+    const setBusy = (on) => {
+      busy = on;
+      submit.setAttribute('aria-disabled', String(on));
+    };
+
+    // Marks a field valid or not and writes its message. Returns true if invalid.
+    const check = (input) => {
+      const value = input.value.trim();
+      const invalid = !value || (input.type === 'email' && !emailPattern.test(value));
+      const field = input.closest('.field');
+      field.classList.toggle('is-invalid', invalid);
+      if (invalid) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+      $('.field__error', field).textContent = invalid ? input.dataset.error : '';
+      return invalid;
+    };
+
+    const reset = () => {
+      form.reset();
+      required.forEach((input) => {
+        input.closest('.field').classList.remove('is-invalid');
+        input.removeAttribute('aria-invalid');
+        $('.field__error', input.closest('.field')).textContent = '';
+      });
+      setStatus('');
+      form.hidden = false;
+      done.hidden = true;
+    };
+
+    const showDone = (name, viaEmailApp) => {
+      const first = name.split(/\s+/)[0];
+      doneTitle.textContent = first ? `Thank you, ${first}.` : 'Thank you.';
+      if (viaEmailApp) {
+        doneText.textContent = 'Your email app should open with your message ready to send. If it doesn’t, email me at ';
+        doneText.append(emailLink(), '.');
+      } else {
+        doneText.textContent = defaultDoneText;
+      }
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    };
+
+    const open = () => {
+      if (dialog.open) return;
+      if (!done.hidden) reset(); // start fresh after a sent message
+      dialog.showModal();
+      html.classList.add('is-enquiry-open');
+      if (lenis) lenis.stop();
+    };
+
+    const close = () => {
+      if (!dialog.open || closing) return;
+      closing = true;
+      dialog.classList.add('is-closing');
+      const finish = () => {
+        clearTimeout(fallback);
+        dialog.removeEventListener('animationend', onEnd);
+        if (dialog.open) dialog.close();
+      };
+      const onEnd = (e) => { if (e.target === dialog) finish(); };
+      const fallback = setTimeout(finish, 700); // in case animations are off
+      dialog.addEventListener('animationend', onEnd);
+    };
+
+    dialog.addEventListener('close', () => {
+      closing = false;
+      dialog.classList.remove('is-closing');
+      html.classList.remove('is-enquiry-open');
+      if (lenis) lenis.start();
+    });
+
+    // Escape and clicks on the dimmed page close the panel with its slide-out
+    dialog.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+    let downOnBackdrop = false;
+    dialog.addEventListener('pointerdown', (e) => { downOnBackdrop = e.target === dialog; });
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog && downOnBackdrop) close();
+    });
+
+    $$('[data-enquiry-open]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        open();
+      });
+    });
+    $$('[data-enquiry-close]', dialog).forEach((el) => el.addEventListener('click', close));
+
+    // Errors appear on submit, then clear as soon as the field is fixed
+    required.forEach((input) => {
+      input.addEventListener('input', () => {
+        if (input.closest('.field').classList.contains('is-invalid')) check(input);
+      });
+      input.addEventListener('blur', () => { if (input.value.trim()) check(input); });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (busy) return;
+      const invalid = required.filter(check);
+      if (invalid.length) {
+        setStatus('');
+        invalid[0].focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      const name = String(data.get('name')).trim();
+      const email = String(data.get('email')).trim();
+      const message = String(data.get('message') || '').trim();
+      data.set('name', name);
+      data.set('email', email);
+      data.set('message', message);
+
+      // No access key yet: hand over to the visitor's email app
+      const key = String(data.get('access_key') || '');
+      if (!key || /^YOUR_/i.test(key)) {
+        const body = [`Name: ${name}`, `Email: ${email}`].concat(message ? ['', message] : []).join('\r\n');
+        window.location.href = `mailto:${fallbackEmail}?subject=${encodeURIComponent(data.get('subject') || 'Hello')}&body=${encodeURIComponent(body)}`;
+        showDone(name, true);
+        return;
+      }
+
+      setBusy(true);
+      setStatus('Sending…');
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { Accept: 'application/json' },
+          signal: controller.signal,
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.success === false) throw new Error(json.message || `HTTP ${res.status}`);
+        setStatus('');
+        showDone(name, false);
+      } catch (err) {
+        setStatus('Sorry, that didn’t send. Please try again, or email me at ', true, true);
+      } finally {
+        clearTimeout(timer);
+        setBusy(false);
+      }
+    });
+  }
+
 
   /* ------------------------------------------------------------------------
      Motion (needs GSAP)
@@ -222,6 +402,9 @@
         start: 'top top',
         end: () => `+=${Math.round(window.innerHeight * SETTINGS.heroPinLength)}`,
         pin: true,
+        // Pin inside a wrapper that's already in the HTML, so the hero is
+        // never moved in the page (moving it would re-time the image's paint)
+        pinSpacer: $('[data-hero-spacer]') || undefined,
         scrub: true,
         invalidateOnRefresh: true,
         onUpdate: sequence ? (self) => sequence.update(self.progress) : undefined,
@@ -612,6 +795,7 @@
   initYear();
   initHeader();
   initAnchors();
+  initEnquiry();
 
   const fontsReady = (document.fonts && document.fonts.ready)
     ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))])
