@@ -512,6 +512,25 @@ html.has-cursor button { cursor: none; }
   letter-spacing: -0.025em;
   white-space: nowrap;
 }
+/* A stat that's also a link (e.g. "More" opening the contact form) */
+.stat__link {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.08em;
+  padding-bottom: 0.06em;
+  border-bottom: 1px solid currentColor;
+  transition: color 0.35s;
+}
+.stat__arrow {
+  font-family: var(--font-sans);
+  font-size: 0.32em;
+  line-height: 1;
+  transition: transform 0.45s var(--ease-expo);
+}
+.stat__link:hover { color: var(--accent); }
+.stat__link:hover .stat__arrow { transform: translate(0.15em, -0.15em); }
+/* Hero stats: a touch smaller so a word value ("Tech & SaaS") fits its column */
+.hero__stats .stat__value { font-size: clamp(56px, 6.8vw, 112px); }
 
 @media (max-width: 899px) {
   .hero__stage { height: auto; min-height: 100vh; min-height: 100svh; }
@@ -547,22 +566,26 @@ html.has-cursor button { cursor: none; }
   margin-top: clamp(56px, 7vw, 112px);
   border-top: 1px solid var(--rule);
 }
+/* Each card shares the list's rows (number, title, description), so every
+   title sits on one line and every description starts on one line */
 .cap {
-  display: flex;
-  flex-direction: column;
-  min-height: clamp(280px, 24vw, 380px);
-  padding: 20px var(--col-gap) 8px;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-content: start;
+  padding: 20px var(--col-gap) 36px;
   border-left: 1px solid var(--rule);
 }
 .cap:first-child { border-left: 0; padding-left: 0; }
 .cap:last-child { padding-right: 0; }
 .cap__num { color: var(--muted); }
 .cap__title {
-  margin-top: auto;
-  padding-top: 72px;
+  padding-top: clamp(28px, 3vw, 48px);
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: var(--fs-h3);
+  /* Small enough that the longest title stays on one line in four columns */
+  font-size: clamp(26px, 2.3vw, 38px);
   line-height: 1;
   letter-spacing: -0.015em;
 }
@@ -582,9 +605,9 @@ html.has-cursor button { cursor: none; }
 }
 @media (max-width: 639px) {
   .caps { grid-template-columns: 1fr; }
-  .cap { min-height: 0; padding: 20px 0 40px; border-left: 0; }
+  .cap { padding: 20px 0 36px; border-left: 0; }
   .cap + .cap { border-top: 1px solid var(--rule); }
-  .cap__title { padding-top: 40px; }
+  .cap__title { padding-top: 24px; }
 }
 
 
@@ -962,6 +985,36 @@ html.has-cursor button { cursor: none; }
   aspect-ratio: 16 / 9;
 }
 @media (max-width: 639px) { .case-lead { aspect-ratio: 4 / 5; } }
+
+/* Lead video: 16:9 on every screen so its subtitles stay in frame */
+.case-lead--video {
+  --inset: 0%; /* narrowed by the script while the frame opens out on scroll */
+  aspect-ratio: 16 / 9;
+  background: #111;
+  clip-path: inset(0 var(--inset));
+}
+.case-lead--video .media__inner { will-change: transform; }
+.video-controls {
+  position: absolute;
+  z-index: 2;
+  top: clamp(12px, 1.6vw, 24px);
+  right: calc(var(--gutter) + var(--inset));
+  display: flex;
+  gap: 8px;
+  animation: fadeIn 0.6s ease 1.2s both;
+}
+.video-controls__btn {
+  min-height: 44px;
+  padding: 0 16px;
+  color: var(--paper);
+  background: rgba(17, 17, 17, 0.6);
+  border: 1px solid rgba(245, 242, 236, 0.4);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color 0.3s, border-color 0.3s;
+}
+.video-controls__btn:hover { background: var(--accent); border-color: var(--accent); }
+.video-controls__btn:focus-visible { outline-color: var(--paper); outline-offset: 3px; }
 
 .case-meta {
   display: grid;

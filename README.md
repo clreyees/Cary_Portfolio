@@ -22,15 +22,13 @@ Search the project for these and swap them for the real thing:
 
 | Find | Where | Replace with |
 | --- | --- | --- |
-| `your.email@example.com` | `index.html` and every file in `work/` | Your email address (the link and the visible text in each file; `index.html` also has it on the contact form) |
 | `YOUR_ACCESS_KEY` | contact form, near the end of `index.html` | Your free Web3Forms access key, so messages reach your inbox (see "Contact form" below) |
 | `assets/cv/cary-reyes-cv.pdf` | the file itself | Your CV, saved under the same name |
 | `Year` | Selected Work cards and case pages | The real years |
 | `2024` (Breakthrough Global) | card and case page | Check this is the right year |
-| `Client 03` to `Client 06` | Clients & Brands marquee | Real client names or logos |
+| `Client 05`, `Client 06` | Experience marquee | Real company names or logos |
 | `CRM / Email case study` | cards 3 and 4, and `work/crm-email-case-study-01.html`, `-02.html` | Your CRM case studies |
 | Text in `[square brackets]` | case pages | Your own copy (these paragraphs are styled grey so you can spot them) |
-| Stats (`+30%`, `FTSE 100`, `5+`) | top of `index.html` | Your numbers |
 | All images in `assets/images/` | everywhere | Your photography (see section 3) |
 
 
@@ -59,9 +57,11 @@ To have messages emailed to you (free, up to 250 a month, no account or card nee
 2. In `index.html`, search for `YOUR_ACCESS_KEY` and paste your key in its place. The key is designed to sit in public HTML, so this is safe.
 3. Publish, then send yourself a test message. Check your spam folder for the first one.
 
-Until the key is in, "Send message" opens the visitor's own email app with their name, email and message filled in, addressed to the `data-fallback-email` on the form.
+Until the key is in, "Send message" opens the visitor's own email app with their name, email and message filled in, addressed to the `data-fallback-email` on the form (cary@twelvex.co.uk).
 
 The wording of the panel (heading, intro, labels, error messages and the thank-you note) is all in the `EDIT: CONTACT FORM` block in `index.html`. To open the form from another link or button, add `data-enquiry-open` to it.
+
+The Breakthrough Global case study has its own copy of the form, opened by "More" under Results. If you add your Web3Forms key, paste it in `work/breakthrough-global.html` too. To use the form on another page, copy the whole `EDIT: CONTACT FORM` block to just after `</main>` on that page.
 
 ### Motion settings
 
@@ -77,6 +77,8 @@ const SETTINGS = {
 ```
 
 **Hero image sequence (optional).** For a scroll-scrubbed hero like a video, see `sequence/README.txt`. In short: export frames as `sequence/001.webp`, `002.webp` and so on, then set `enabled: true` and `frameCount`.
+
+**Case-study video.** The Breakthrough Global case study opens with a video, `assets/video/breakthrough-insight.mp4`, plus a still shown while it loads, `assets/images/breakthrough-insight-poster.webp`. It plays muted on a loop, has Unmute and Pause buttons, and opens out to full width as you scroll. To swap it, keep the same file names, or edit the `EDIT: lead video` block. Keep a video at 720p and under about 15MB: [HandBrake](https://handbrake.fr) (free) does this with its "Web" presets.
 
 **Hero video instead of a photo.** In `index.html`, replace the hero `<img>` with:
 

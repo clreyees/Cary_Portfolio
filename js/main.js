@@ -789,6 +789,69 @@
 
 
   /* ------------------------------------------------------------------------
+     Lead video (case pages)
+     Plays muted on a loop with Unmute and Pause buttons. While muted it
+     rests when scrolled out of view, to save battery; once the sound is on
+     it keeps playing. With reduced motion it waits for Play.
+     ------------------------------------------------------------------------ */
+  function initLeadVideo() {
+    const frame = $('[data-lead-video]');
+    const video = frame && $('video', frame);
+    if (!video) return;
+    const soundBtn = $('[data-video-sound]', frame);
+    const playBtn = $('[data-video-play]', frame);
+    let held = reduceMQ.matches; // paused by the visitor (or by reduced motion)
+
+    const sync = () => {
+      soundBtn.textContent = video.muted ? 'Unmute' : 'Mute';
+      playBtn.textContent = video.paused ? 'Play' : 'Pause';
+    };
+    const play = () => {
+      const started = video.play();
+      if (started && started.catch) started.catch(sync);
+    };
+
+    if (held) {
+      video.removeAttribute('autoplay');
+      video.pause();
+    }
+    ['play', 'pause', 'volumechange'].forEach((type) => video.addEventListener(type, sync));
+
+    soundBtn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (!video.muted && video.paused) { held = false; play(); }
+    });
+    playBtn.addEventListener('click', () => {
+      if (video.paused) { held = false; play(); }
+      else { held = true; video.pause(); }
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        if (held) return;
+        if (entry.isIntersecting) { if (video.paused) play(); }
+        else if (video.muted) video.pause();
+      }).observe(frame);
+    }
+    sync();
+  }
+
+  // Lead video on scroll: the frame opens out to full width as it rises,
+  // and the picture drifts a little inside it
+  function initVideoDrift() {
+    const frame = $('[data-lead-video]');
+    const inner = frame && $('[data-video-drift]', frame);
+    if (!inner) return;
+    // --inset narrows the frame and keeps the buttons inside its edge
+    gsap.fromTo(frame,
+      { '--inset': '7%' },
+      { '--inset': '0%', ease: 'none', scrollTrigger: { trigger: frame, start: 'top 85%', end: 'top 15%', scrub: true } });
+    gsap.fromTo(inner,
+      { yPercent: -2.5, scale: 1.06 },
+      { yPercent: 2.5, scale: 1.06, ease: 'none', scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true } });
+  }
+
+  /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
   initClock();
@@ -796,6 +859,7 @@
   initHeader();
   initAnchors();
   initEnquiry();
+  initLeadVideo();
 
   const fontsReady = (document.fonts && document.fonts.ready)
     ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))])
@@ -833,6 +897,7 @@
       initFades(motion);
       initImageReveals(motion);
       if (motion) cleanups.push(initParallax());
+      if (motion) initVideoDrift();
       initCountUps(motion);
       initRules(motion);
 
