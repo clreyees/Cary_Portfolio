@@ -230,6 +230,14 @@
 
         <ul class="contact__links" data-stagger>
           <li>
+            <!-- Opens the contact form (EDIT: CONTACT FORM, below) -->
+            <a class="contact__link" href="mailto:cary@twelvex.co.uk" aria-haspopup="dialog" data-enquiry-open>
+              <span class="label label--muted">Form</span>
+              <span class="contact__link-text">Contact me</span>
+              <span class="contact__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
             <a class="contact__link" href="mailto:cary@twelvex.co.uk">
               <span class="label label--muted">Email</span>
               <span class="contact__link-text">cary@twelvex.co.uk</span>
@@ -241,13 +249,6 @@
               <span class="label label--muted">LinkedIn</span>
               <span class="contact__link-text">in/cary-reyes<span class="sr-only"> (opens in a new tab)</span></span>
               <span class="contact__arrow" aria-hidden="true">&nearr;</span>
-            </a>
-          </li>
-          <li>
-            <a class="contact__link" href="../assets/cv/cary-reyes-cv.pdf" download>
-              <span class="label label--muted">CV</span>
-              <span class="contact__link-text">Download PDF</span>
-              <span class="contact__arrow" aria-hidden="true">&darr;</span>
             </a>
           </li>
         </ul>
@@ -289,9 +290,9 @@
         <p class="enquiry__lede">Leave your name and email, and a line about what you have in mind. I&rsquo;ll get back to you.</p>
 
         <div class="field">
-          <label class="label field__label" for="enquiry-name">Name</label>
+          <label class="label field__label" for="enquiry-name">Full name</label>
           <input class="field__input" id="enquiry-name" name="name" type="text" autocomplete="name" required autofocus
-                 aria-describedby="enquiry-name-error" data-error="Please enter your name.">
+                 aria-describedby="enquiry-name-error" data-error="Please enter your full name.">
           <p class="field__error" id="enquiry-name-error"></p>
         </div>
 
