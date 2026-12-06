@@ -8,7 +8,7 @@ work/*.html                One page per case study
 css/style.css              All styles (colours and type sizes are tokens at the top)
 js/main.js                 Motion and interaction (SETTINGS block at the top)
 assets/images/             Photos, favicon, social preview image
-assets/cv/                 Your CV (PDF)
+assets/cv/                 Your CV (PDF; not linked from the site at the moment)
 sequence/                  Optional scroll-scrubbed hero frames
 404.html                   "Page not found" page
 _headers                   Caching headers (Netlify and Cloudflare Pages)
@@ -22,8 +22,7 @@ Search the project for these and swap them for the real thing:
 
 | Find | Where | Replace with |
 | --- | --- | --- |
-| `YOUR_ACCESS_KEY` | contact form, near the end of `index.html` | Your free Web3Forms access key, so messages reach your inbox (see "Contact form" below) |
-| `assets/cv/cary-reyes-cv.pdf` | the file itself | Your CV, saved under the same name |
+| `YOUR_ACCESS_KEY` | contact form, near the end of `index.html` and of every page in `work/` | Your free Web3Forms access key, so messages reach your inbox (see "Contact form" below) |
 | `Year` | Selected Work cards and case pages | The real years |
 | `2024` (Breakthrough Global) | card and case page | Check this is the right year |
 | `Client 05`, `Client 06` | Experience marquee | Real company names or logos |
@@ -49,19 +48,19 @@ All content lives in the HTML. Every editable block starts with a comment that b
 
 ### Contact form
 
-"Contact me" in the hero opens a panel where visitors leave their name, email and an optional message. Name and email are required, and the email address is checked before anything is sent.
+"Contact me" opens a panel where visitors leave their full name, email and an optional message. It's in the hero and at the top of the contact list on every page. Name and email are required, and the email address is checked before anything is sent.
 
 To have messages emailed to you (free, up to 250 a month, no account or card needed):
 
 1. Go to [web3forms.com](https://web3forms.com), enter your email address and create an access key. It arrives in your inbox.
-2. In `index.html`, search for `YOUR_ACCESS_KEY` and paste your key in its place. The key is designed to sit in public HTML, so this is safe.
+2. Search the project for `YOUR_ACCESS_KEY` (it's in `index.html` and each page in `work/`) and paste your key in its place. The key is designed to sit in public HTML, so this is safe.
 3. Publish, then send yourself a test message. Check your spam folder for the first one.
 
 Until the key is in, "Send message" opens the visitor's own email app with their name, email and message filled in, addressed to the `data-fallback-email` on the form (cary@twelvex.co.uk).
 
 The wording of the panel (heading, intro, labels, error messages and the thank-you note) is all in the `EDIT: CONTACT FORM` block in `index.html`. To open the form from another link or button, add `data-enquiry-open` to it.
 
-The Breakthrough Global case study has its own copy of the form, opened by "More" under Results. If you add your Web3Forms key, paste it in `work/breakthrough-global.html` too. To use the form on another page, copy the whole `EDIT: CONTACT FORM` block to just after `</main>` on that page.
+Each case study has its own copy of the form; on Breakthrough Global, "More" under Results opens it too. If you change the form's wording, change it on every page. To add the form to a new page, copy the whole `EDIT: CONTACT FORM` block to just after `</main>` on that page.
 
 ### Motion settings
 

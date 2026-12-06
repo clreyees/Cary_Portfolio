@@ -200,6 +200,14 @@
 
         <ul class="contact__links" data-stagger>
           <li>
+            <!-- Opens the contact form (EDIT: CONTACT FORM, below) -->
+            <a class="contact__link" href="mailto:cary@twelvex.co.uk" aria-haspopup="dialog" data-enquiry-open>
+              <span class="label label--muted">Form</span>
+              <span class="contact__link-text">Contact me</span>
+              <span class="contact__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
             <a class="contact__link" href="mailto:cary@twelvex.co.uk">
               <span class="label label--muted">Email</span>
               <span class="contact__link-text">cary@twelvex.co.uk</span>
@@ -213,13 +221,6 @@
               <span class="contact__arrow" aria-hidden="true">&nearr;</span>
             </a>
           </li>
-          <li>
-            <a class="contact__link" href="../assets/cv/cary-reyes-cv.pdf" download>
-              <span class="label label--muted">CV</span>
-              <span class="contact__link-text">Download PDF</span>
-              <span class="contact__arrow" aria-hidden="true">&darr;</span>
-            </a>
-          </li>
         </ul>
 
         <footer class="site-footer">
@@ -230,6 +231,66 @@
       </div>
     </section>
   </main>
+
+  <!-- =================================================================
+       EDIT: CONTACT FORM (opens from "Contact me" in the contact list)
+       Messages are emailed to you by Web3Forms (free, 250 a month):
+       1. Go to web3forms.com, enter your email address and create an
+          access key. It arrives in your inbox.
+       2. Paste it below in place of YOUR_ACCESS_KEY.
+       Until then, "Send" opens the visitor's own email app with their
+       details filled in, addressed to data-fallback-email.
+       ================================================================= -->
+  <dialog class="enquiry" id="enquiry" aria-labelledby="enquiry-title" data-enquiry data-lenis-prevent>
+    <div class="enquiry__inner">
+      <div class="enquiry__head">
+        <p class="label">Contact</p>
+        <button class="enquiry__close label" type="button" data-enquiry-close>Close</button>
+      </div>
+
+      <h2 class="enquiry__title" id="enquiry-title">Get in <em>touch</em>.</h2>
+
+      <form class="enquiry__form" action="https://api.web3forms.com/submit" method="POST" novalidate
+            data-enquiry-form data-fallback-email="cary@twelvex.co.uk">
+        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
+        <input type="hidden" name="subject" value="New message from your portfolio">
+        <input type="hidden" name="from_name" value="Cary Reyes portfolio">
+        <input class="enquiry__trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
+
+        <p class="enquiry__lede">Leave your name and email, and a line about what you have in mind. I&rsquo;ll get back to you.</p>
+
+        <div class="field">
+          <label class="label field__label" for="enquiry-name">Full name</label>
+          <input class="field__input" id="enquiry-name" name="name" type="text" autocomplete="name" required autofocus
+                 aria-describedby="enquiry-name-error" data-error="Please enter your full name.">
+          <p class="field__error" id="enquiry-name-error"></p>
+        </div>
+
+        <div class="field">
+          <label class="label field__label" for="enquiry-email">Email</label>
+          <input class="field__input" id="enquiry-email" name="email" type="email" autocomplete="email" required
+                 aria-describedby="enquiry-email-error" data-error="Please enter a valid email address, like name@company.com.">
+          <p class="field__error" id="enquiry-email-error"></p>
+        </div>
+
+        <div class="field">
+          <label class="label field__label" for="enquiry-message">Message <span class="field__optional">(optional)</span></label>
+          <textarea class="field__input field__input--area" id="enquiry-message" name="message" rows="4"></textarea>
+        </div>
+
+        <div class="enquiry__actions">
+          <button class="btn btn--solid" type="submit" data-enquiry-submit>Send message <span aria-hidden="true">&rarr;</span></button>
+          <p class="enquiry__status" role="status" data-enquiry-status></p>
+        </div>
+      </form>
+
+      <div class="enquiry__done" tabindex="-1" hidden data-enquiry-done>
+        <p class="enquiry__done-title" data-enquiry-done-title>Thank you.</p>
+        <p class="enquiry__done-text" data-enquiry-done-text>Your message is on its way. I&rsquo;ll be in touch soon.</p>
+        <button class="btn" type="button" data-enquiry-close>Close</button>
+      </div>
+    </div>
+  </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
