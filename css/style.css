@@ -530,8 +530,18 @@ html.has-cursor button { cursor: none; }
 }
 .stat__link:hover { color: var(--accent); }
 .stat__link:hover .stat__arrow { transform: translate(0.15em, -0.15em); }
-/* Hero stats: a touch smaller so a word value ("Tech & SaaS") fits its column */
-.hero__stats .stat__value { font-size: clamp(56px, 6.8vw, 112px); }
+/* Hero stats: four across, a touch smaller so a word value ("Tech & SaaS")
+   fits its column; two by two on mid-size screens */
+.hero__stats .stat__value { font-size: clamp(44px, 4.4vw, 84px); }
+@media (min-width: 1200px) {
+  .hero__stats .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .hero__stats .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero__stats .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+  .hero__stats .stat:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .hero__stats .stat__value { font-size: clamp(56px, 6.8vw, 84px); }
+}
 
 @media (max-width: 899px) {
   .hero__stage { height: auto; min-height: 100vh; min-height: 100svh; }
@@ -561,19 +571,6 @@ html.has-cursor button { cursor: none; }
 
 
 /* 7. Capabilities ---------------------------------------------------------- */
-/* Impact figure under the capabilities */
-.impact {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px 32px;
-  margin-top: clamp(56px, 7vw, 112px);
-  padding-top: clamp(28px, 3vw, 48px);
-  border-top: 1px solid var(--rule);
-}
-.impact__figure { margin: 0; }
-
 .caps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
