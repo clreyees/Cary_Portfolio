@@ -139,10 +139,114 @@
       track.appendChild(clone);
       marquee.classList.add('is-ready');
 
+      // Movement: a slow drift, plus drag (mouse, pen or touch), the
+      // horizontal wheel (Logitech MX thumb wheel, trackpad swipe, Shift +
+      // wheel) and page scrolling with the normal wheel.
+      const seconds = parseFloat(getComputedStyle(marquee).getPropertyValue('--marquee-duration')) || 28;
+      let loop = track.scrollWidth / 2;
+      let x = 0;
+      let pending = 0;      // wheel distance still to glide through
+      let fling = 0;        // px per second left over from a drag
+      let hover = false;
+      let paused = false;
+      let visible = false;
+      let drag = null;
+      let suppressClick = false;
+      let lastTime = 0;
+      let lastScroll = window.scrollY;
+      let frame = 0;
+
+      const wrap = (value) => (loop > 0 ? -(((-value % loop) + loop) % loop) : 0);
+      const render = () => { x = wrap(x); track.style.transform = `translate3d(${x}px, 0, 0)`; };
+
+      const tick = (time) => {
+        const dt = lastTime ? Math.min((time - lastTime) / 1000, 0.05) : 0;
+        lastTime = time;
+        const scrollY = window.scrollY;
+        const scrolled = scrollY - lastScroll;
+        lastScroll = scrollY;
+        if (!drag) {
+          if (!paused && !hover) x -= (loop / seconds) * dt;
+          x -= scrolled * 0.6;
+          const step = pending * Math.min(1, dt * 12);
+          x += step;
+          pending -= step;
+          x += fling * dt;
+          fling *= Math.pow(0.01, dt);
+          if (Math.abs(fling) < 4) fling = 0;
+        }
+        render();
+        frame = visible ? requestAnimationFrame(tick) : 0;
+      };
+      const start = () => {
+        if (frame) return;
+        lastTime = 0;
+        lastScroll = window.scrollY;
+        frame = requestAnimationFrame(tick);
+      };
+
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) start();
+      }).observe(marquee);
+      new ResizeObserver(() => { loop = track.scrollWidth / 2; render(); }).observe(group);
+
+      marquee.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') hover = true; });
+      marquee.addEventListener('pointerleave', () => { hover = false; });
+
+      marquee.addEventListener('wheel', (event) => {
+        const dx = event.deltaX || (event.shiftKey ? event.deltaY : 0);
+        if (!dx || Math.abs(dx) < Math.abs(event.deltaY) * (event.shiftKey ? 0 : 1)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        pending -= dx * (event.deltaMode === 1 ? 32 : 1);
+        fling = 0;
+      }, { passive: false });
+
+      marquee.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        drag = { id: event.pointerId, startX: event.clientX, startOffset: x, lastX: event.clientX, lastT: event.timeStamp, v: 0, moved: false };
+        pending = 0;
+        fling = 0;
+      });
+      marquee.addEventListener('pointermove', (event) => {
+        if (!drag || event.pointerId !== drag.id) return;
+        const dx = event.clientX - drag.startX;
+        if (!drag.moved && Math.abs(dx) > 4) {
+          drag.moved = true;
+          marquee.classList.add('is-dragging');
+          try { marquee.setPointerCapture(event.pointerId); } catch (e) { /* pointer already gone */ }
+        }
+        if (!drag.moved) return;
+        const dt = Math.max(event.timeStamp - drag.lastT, 1) / 1000;
+        drag.v = drag.v * 0.6 + ((event.clientX - drag.lastX) / dt) * 0.4;
+        drag.lastX = event.clientX;
+        drag.lastT = event.timeStamp;
+        x = drag.startOffset + dx;
+        render();
+      });
+      const endDrag = (event) => {
+        if (!drag || event.pointerId !== drag.id) return;
+        if (drag.moved) {
+          suppressClick = true;
+          setTimeout(() => { suppressClick = false; }, 0);
+          fling = event.timeStamp - drag.lastT < 80 ? Math.max(-4000, Math.min(4000, drag.v)) : 0;
+        }
+        marquee.classList.remove('is-dragging');
+        drag = null;
+      };
+      marquee.addEventListener('pointerup', endDrag);
+      marquee.addEventListener('pointercancel', endDrag);
+      // A drag should not open the link it started on
+      marquee.addEventListener('click', (event) => {
+        if (suppressClick) { event.preventDefault(); event.stopPropagation(); }
+      }, true);
+      marquee.addEventListener('dragstart', (event) => event.preventDefault());
+
       if (toggle) {
         toggle.hidden = false;
         toggle.addEventListener('click', () => {
-          const paused = marquee.classList.toggle('is-paused');
+          paused = marquee.classList.toggle('is-paused');
           toggle.setAttribute('aria-pressed', String(paused));
           toggle.textContent = paused ? 'Play' : 'Pause';
         });

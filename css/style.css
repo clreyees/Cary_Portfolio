@@ -822,12 +822,14 @@ html.has-cursor button { cursor: none; }
   border-block: 1px solid var(--rule);
   overflow: hidden;
 }
-.marquee__track { display: flex; width: max-content; }
-.marquee.is-ready .marquee__track {
-  animation: marquee var(--marquee-duration, 28s) linear infinite; /* lower = faster */
-}
-.marquee.is-ready:hover .marquee__track,
-.marquee.is-paused .marquee__track { animation-play-state: paused; }
+.marquee__track { display: flex; width: max-content; will-change: transform; }
+/* Drift speed: seconds for one full loop (lower = faster). Moved by js/main.js. */
+.marquee { --marquee-duration: 28s; }
+/* Drag with the mouse or a finger; vertical swipes still scroll the page */
+.marquee.is-ready { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.marquee.is-ready.is-dragging { cursor: grabbing; }
+.marquee.is-dragging .marquee__link { pointer-events: none; }
+.marquee.is-ready img, .marquee.is-ready a { -webkit-user-drag: none; }
 .marquee__group { display: flex; flex-shrink: 0; align-items: center; }
 .marquee__item {
   display: flex;
