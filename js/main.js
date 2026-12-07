@@ -794,46 +794,55 @@
      rests when scrolled out of view, to save battery; once the sound is on
      it keeps playing. With reduced motion it waits for Play.
      ------------------------------------------------------------------------ */
-  function initLeadVideo() {
-    const frame = $('[data-lead-video]');
-    const video = frame && $('video', frame);
-    if (!video) return;
-    const soundBtn = $('[data-video-sound]', frame);
-    const playBtn = $('[data-video-play]', frame);
-    let held = reduceMQ.matches; // paused by the visitor (or by reduced motion)
+  // Videos with Pause and Unmute buttons: the case-study lead video and the
+  // short-form clips. Each plays muted while on screen; only one has sound at a time.
+  function initVideos() {
+    const frames = $$('[data-lead-video], [data-clip]');
+    const videos = [];
+    frames.forEach((frame) => {
+      const video = $('video', frame);
+      const soundBtn = $('[data-video-sound]', frame);
+      const playBtn = $('[data-video-play]', frame);
+      if (!video || !soundBtn || !playBtn) return;
+      videos.push(video);
+      let held = reduceMQ.matches; // paused by the visitor (or by reduced motion)
 
-    const sync = () => {
-      soundBtn.textContent = video.muted ? 'Unmute' : 'Mute';
-      playBtn.textContent = video.paused ? 'Play' : 'Pause';
-    };
-    const play = () => {
-      const started = video.play();
-      if (started && started.catch) started.catch(sync);
-    };
+      const sync = () => {
+        soundBtn.textContent = video.muted ? 'Unmute' : 'Mute';
+        playBtn.textContent = video.paused ? 'Play' : 'Pause';
+      };
+      const play = () => {
+        const started = video.play();
+        if (started && started.catch) started.catch(sync);
+      };
 
-    if (held) {
-      video.removeAttribute('autoplay');
-      video.pause();
-    }
-    ['play', 'pause', 'volumechange'].forEach((type) => video.addEventListener(type, sync));
+      if (held) {
+        video.removeAttribute('autoplay');
+        video.pause();
+      }
+      ['play', 'pause', 'volumechange'].forEach((type) => video.addEventListener(type, sync));
 
-    soundBtn.addEventListener('click', () => {
-      video.muted = !video.muted;
-      if (!video.muted && video.paused) { held = false; play(); }
+      soundBtn.addEventListener('click', () => {
+        video.muted = !video.muted;
+        if (!video.muted) {
+          videos.forEach((other) => { if (other !== video) other.muted = true; });
+          if (video.paused) { held = false; play(); }
+        }
+      });
+      playBtn.addEventListener('click', () => {
+        if (video.paused) { held = false; play(); }
+        else { held = true; video.pause(); }
+      });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          if (held) return;
+          if (entry.isIntersecting) { if (video.paused) play(); }
+          else if (video.muted) video.pause();
+        }, { threshold: 0.25 }).observe(frame);
+      }
+      sync();
     });
-    playBtn.addEventListener('click', () => {
-      if (video.paused) { held = false; play(); }
-      else { held = true; video.pause(); }
-    });
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        if (held) return;
-        if (entry.isIntersecting) { if (video.paused) play(); }
-        else if (video.muted) video.pause();
-      }).observe(frame);
-    }
-    sync();
   }
 
   // Lead video on scroll: the frame opens out to full width as it rises,
@@ -859,7 +868,7 @@
   initHeader();
   initAnchors();
   initEnquiry();
-  initLeadVideo();
+  initVideos();
 
   const fontsReady = (document.fonts && document.fonts.ready)
     ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))])

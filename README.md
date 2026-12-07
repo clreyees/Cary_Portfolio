@@ -78,6 +78,8 @@ const SETTINGS = {
 
 **Case-study video.** The Breakthrough Global case study opens with a video, `assets/video/breakthrough-insight.mp4`, plus a still shown while it loads, `assets/images/breakthrough-insight-poster.webp`. It plays muted on a loop, has Unmute and Pause buttons, and opens out to full width as you scroll. To swap it, keep the same file names, or edit the `EDIT: lead video` block. Keep a video at 720p and under about 15MB: [HandBrake](https://handbrake.fr) (free) does this with its "Web" presets.
 
+**Short-form clips.** Its gallery shows two podcast clips: `assets/video/breakthrough-clip-netflix.mp4` (square) and `assets/video/breakthrough-clip-cod.mp4` (vertical), each with a `-poster.webp` still in `assets/images`. They play muted while on screen, each has its own Unmute and Pause buttons, and only one plays with sound at a time. Set `--ar` on each `<figure class="clip">` to the clip's width divided by its height (`1` square, `0.5625` vertical) so they line up at the same height; the `EDIT: SHORT-FORM CLIPS` block shows how.
+
 **Hero video instead of a photo.** In `index.html`, replace the hero `<img>` with:
 
 ```html

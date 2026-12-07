@@ -1072,9 +1072,26 @@ html.has-cursor button { cursor: none; }
 .case-gallery figcaption { margin-top: 12px; }
 .case-gallery__full figcaption { padding-inline: var(--gutter); }
 
+/* Short-form clips: each figure grows by its aspect ratio (--ar), so a square
+   and a vertical clip sit side by side at the same height, capped to the screen */
+.case-gallery__clips {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--col-gap);
+}
+.clip { flex: var(--ar) 1 0; min-width: 0; }
+.clip__frame { aspect-ratio: var(--ar); background: #111; }
+.clip__frame .video-controls { right: clamp(12px, 1.6vw, 24px); }
+@media (min-width: 640px) {
+  .case-gallery__clips > .clip { max-width: calc(78svh * var(--ar)); }
+}
+
 @media (max-width: 639px) {
   .case-gallery__pair { grid-template-columns: 1fr; }
   .case-gallery__full .media { aspect-ratio: 4 / 3; }
+  .case-gallery__clips { flex-direction: column; }
+  .clip { flex: none; width: 100%; max-width: calc(80svh * var(--ar)); }
 }
 
 .case-next { padding-top: var(--section-space); }

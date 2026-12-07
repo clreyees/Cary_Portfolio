@@ -163,44 +163,30 @@
 
       <!-- ===============================================================
            EDIT: GALLERY
-           Swap the image files and captions. Wide images: 16:9. Pairs: 4:5.
+           The short-form clips. Swap the video and poster files and captions.
            =============================================================== -->
       <section class="case-gallery" aria-label="Project gallery">
-        <div class="case-gallery__full">
-          <figure>
-            <div class="media" data-reveal>
-              <div class="media__inner" data-parallax>
-                <img src="../assets/images/gallery-01.webp"
-                   srcset="../assets/images/gallery-01-1200.webp 1200w, ../assets/images/gallery-01.webp 2400w"
-                   sizes="100vw" width="2400" height="1350"
-                   alt="Diagonal shadows from a colonnade across a pale wall and floor" loading="lazy" decoding="async">
+        <!-- EDIT: SHORT-FORM CLIPS (square and vertical; each has its own Pause and Unmute buttons) -->
+        <div class="case-gallery__clips wrap">
+          <figure class="clip" style="--ar: 1">
+            <div class="clip__frame media" data-reveal data-clip>
+              <video src="../assets/video/breakthrough-clip-netflix.mp4" poster="../assets/images/breakthrough-clip-netflix-poster.webp" width="1080" height="1080" muted loop playsinline preload="metadata" aria-label="Video: Be a Netflix, Not a Blockbuster, a short-form podcast clip for LinkedIn"></video>
+              <div class="video-controls">
+                <button class="video-controls__btn label" type="button" data-video-sound>Unmute</button>
+                <button class="video-controls__btn label" type="button" data-video-play>Pause</button>
               </div>
             </div>
-            <figcaption class="label label--muted">Fig. 01 / Podcast clips</figcaption>
+            <figcaption class="label label--muted">Fig. 01 / Podcast clip: Be a Netflix, Not a Blockbuster</figcaption>
           </figure>
-        </div>
-        <div class="case-gallery__pair wrap">
-          <figure>
-            <div class="media" data-reveal>
-              <div class="media__inner" data-parallax>
-                <img src="../assets/images/gallery-02.webp"
-                   srcset="../assets/images/gallery-02-600.webp 600w, ../assets/images/gallery-02.webp 1200w"
-                   sizes="(min-width: 640px) 50vw, 100vw" width="1200" height="1500"
-                   alt="Sunlight through a six-pane window projected onto a dark wall" loading="lazy" decoding="async">
+          <figure class="clip" style="--ar: 0.5625">
+            <div class="clip__frame media" data-reveal data-clip>
+              <video src="../assets/video/breakthrough-clip-cod.mp4" poster="../assets/images/breakthrough-clip-cod-poster.webp" width="720" height="1280" muted loop playsinline preload="metadata" aria-label="Video: Changing from Cod to Pollock, a short-form podcast clip for LinkedIn"></video>
+              <div class="video-controls">
+                <button class="video-controls__btn label" type="button" data-video-sound>Unmute</button>
+                <button class="video-controls__btn label" type="button" data-video-play>Pause</button>
               </div>
             </div>
-            <figcaption class="label label--muted">Fig. 02 / LinkedIn post series</figcaption>
-          </figure>
-          <figure>
-            <div class="media" data-reveal>
-              <div class="media__inner" data-parallax>
-                <img src="../assets/images/gallery-03.webp"
-                   srcset="../assets/images/gallery-03-600.webp 600w, ../assets/images/gallery-03.webp 1200w"
-                   sizes="(min-width: 640px) 50vw, 100vw" width="1200" height="1500"
-                   alt="A tall arched doorway glowing with daylight" loading="lazy" decoding="async">
-              </div>
-            </div>
-            <figcaption class="label label--muted">Fig. 03 / Content calendar</figcaption>
+            <figcaption class="label label--muted">Fig. 02 / Podcast clip: Changing from Cod to Pollock</figcaption>
           </figure>
         </div>
       </section>
