@@ -693,20 +693,25 @@
     if (!motion) return;
     $$('[data-countup]').forEach((el) => {
       const text = el.textContent.trim();
-      const match = text.match(/\d+(?:\.\d+)?/);
+      // Whole numbers, decimals, and numbers with thousands commas (10,000)
+      const match = text.match(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/);
       if (!match || el.getBoundingClientRect().top < window.innerHeight) return;
-      const end = parseFloat(match[0]);
+      const end = parseFloat(match[0].replace(/,/g, ''));
       const decimals = (match[0].split('.')[1] || '').length;
+      const commas = match[0].includes(',');
+      const format = (v) => (commas
+        ? v.toLocaleString('en-GB', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+        : v.toFixed(decimals));
       const before = text.slice(0, match.index);
       const after = text.slice(match.index + match[0].length);
       const counter = { value: 0 };
-      el.textContent = `${before}${(0).toFixed(decimals)}${after}`;
+      el.textContent = `${before}${format(0)}${after}`;
       gsap.to(counter, {
         value: end,
         duration: 1.8,
         ease: 'expo.out',
         scrollTrigger: { trigger: el, start: 'top 92%', once: true },
-        onUpdate: () => { el.textContent = `${before}${counter.value.toFixed(decimals)}${after}`; },
+        onUpdate: () => { el.textContent = `${before}${format(counter.value)}${after}`; },
         onComplete: () => { el.textContent = text; },
       });
     });
