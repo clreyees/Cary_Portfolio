@@ -530,9 +530,9 @@ html.has-cursor button { cursor: none; }
 }
 .stat__link:hover { color: var(--accent); }
 .stat__link:hover .stat__arrow { transform: translate(0.15em, -0.15em); }
-/* Hero stats: four across, a touch smaller so a word value ("Tech & SaaS")
-   fits its column; two by two on mid-size screens */
-.hero__stats .stat__value { font-size: clamp(44px, 4.4vw, 84px); }
+/* Hero stats: four across, a touch smaller; a word value ("B2B Fintech & SaaS") wraps
+   onto two lines; two by two on mid-size screens */
+.hero__stats .stat__value { font-size: clamp(44px, 4.4vw, 84px); white-space: normal; text-wrap: balance; }
 @media (min-width: 1200px) {
   .hero__stats .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
