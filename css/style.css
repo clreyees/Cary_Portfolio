@@ -813,7 +813,7 @@ html.has-cursor button { cursor: none; }
 }
 .marquee__track { display: flex; width: max-content; }
 .marquee.is-ready .marquee__track {
-  animation: marquee var(--marquee-duration, 40s) linear infinite;
+  animation: marquee var(--marquee-duration, 28s) linear infinite; /* lower = faster */
 }
 .marquee.is-ready:hover .marquee__track,
 .marquee.is-paused .marquee__track { animation-play-state: paused; }
