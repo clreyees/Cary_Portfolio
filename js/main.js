@@ -614,7 +614,7 @@
         if (motion) {
           gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 88%', once: true } })
             .fromTo(media, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.out' })
-            .fromTo($('img', media), { scale: 1.18 }, { scale: 1, duration: 1.8, ease: 'expo.out' }, 0)
+            .fromTo($('img, video', media), { scale: 1.18 }, { scale: 1, duration: 1.8, ease: 'expo.out' }, 0)
             .from($('.card__body', card), { opacity: 0, y: 24, duration: 1, ease: 'expo.out' }, 0.2);
         } else {
           fadeIn(card, false);
@@ -645,7 +645,7 @@
 
     cards.forEach((card) => {
       const media = $('[data-card-media]', card);
-      const img = $('img', media);
+      const img = $('img, video', media);
       const inner = $('.media__inner', media);
       const body = $('.card__body', card);
       const visibleAtStart = card.getBoundingClientRect().left < window.innerWidth;
@@ -847,6 +847,27 @@
     });
   }
 
+  // Card thumbnail videos: silent loops that play only while on screen,
+  // and stay on their poster when the visitor prefers reduced motion
+  function initCardVideos() {
+    $$('video[data-card-video]').forEach((video) => {
+      if (reduceMQ.matches) {
+        video.removeAttribute('autoplay');
+        video.pause();
+        return;
+      }
+      if (!('IntersectionObserver' in window)) return;
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          const started = video.play();
+          if (started && started.catch) started.catch(() => {});
+        } else {
+          video.pause();
+        }
+      }).observe(video);
+    });
+  }
+
   // Lead video on scroll: the frame opens out to full width as it rises,
   // and the picture drifts a little inside it
   function initVideoDrift() {
@@ -871,6 +892,7 @@
   initAnchors();
   initEnquiry();
   initVideos();
+  initCardVideos();
 
   const fontsReady = (document.fonts && document.fonts.ready)
     ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))])
