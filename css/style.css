@@ -1298,6 +1298,7 @@ html.is-enquiry-open .cursor { opacity: 0; }
 .hero__line-inner { animation: lineUp 1.1s var(--ease-expo) both; }
 .hero__line:nth-child(1) .hero__line-inner { animation-delay: 0.2s; }
 .hero__line:nth-child(2) .hero__line-inner { animation-delay: 0.28s; }
+.hero__line:nth-child(3) .hero__line-inner { animation-delay: 0.36s; }
 .hero__head > *,
 .hero__foot > * { animation: fadeUp 1.2s var(--ease-expo) 0.55s both; }
 .hero__foot > * + * { animation-delay: 0.63s; }
