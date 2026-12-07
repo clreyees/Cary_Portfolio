@@ -230,9 +230,13 @@
                 <a class="card card--portrait" href="work/ooodles.html" data-cursor="view">
                   <div class="card__media media" data-card-media>
                     <div class="media__inner">
-                      <img src="assets/images/work-ooodles.webp"
-                           srcset="assets/images/work-ooodles-600.webp 600w, assets/images/work-ooodles.webp 1200w"
-                           sizes="(min-width: 900px) 35vw, 100vw" width="1200" height="1500" alt="" loading="lazy" decoding="async">
+                      <!-- EDIT: animated slideshow from the Ooodles & Champagne dinner post (still image for reduced motion) -->
+                      <picture>
+                        <source media="(prefers-reduced-motion: reduce)" srcset="assets/images/work-ooodles-dinner-still.webp">
+                        <img src="assets/images/work-ooodles-dinner.webp"
+                             srcset="assets/images/work-ooodles-dinner-480.webp 480w, assets/images/work-ooodles-dinner.webp 720w"
+                             sizes="(min-width: 900px) 35vw, 100vw" width="720" height="900" alt="" loading="lazy" decoding="async">
+                      </picture>
                     </div>
                   </div>
                   <div class="card__body">

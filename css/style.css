@@ -337,6 +337,7 @@ em { font-style: italic; }
   height: 100%;
   object-fit: cover;
 }
+.media picture { display: contents; } /* the img inside fills the frame */
 
 /* Custom cursor (desktop, fine pointer only; created by main.js) */
 .cursor {
