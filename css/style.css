@@ -561,6 +561,19 @@ html.has-cursor button { cursor: none; }
 
 
 /* 7. Capabilities ---------------------------------------------------------- */
+/* Impact figure under the capabilities */
+.impact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-top: clamp(56px, 7vw, 112px);
+  padding-top: clamp(28px, 3vw, 48px);
+  border-top: 1px solid var(--rule);
+}
+.impact__figure { margin: 0; }
+
 .caps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
