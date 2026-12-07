@@ -1015,6 +1015,13 @@ html.has-cursor button { cursor: none; }
   width: min(100%, calc(86svh * 4 / 3));
   margin-inline: auto;
 }
+/* Its caption lines up with the video's left edge, and keeps the page
+   gutter when the video runs edge to edge */
+.case-lead__cap {
+  width: min(100%, calc(86svh * 4 / 3));
+  margin: 12px auto 0;
+  padding-inline: clamp(0px, calc(var(--gutter) - (100vw - 86svh * 4 / 3) / 2), var(--gutter));
+}
 .video-controls {
   position: absolute;
   z-index: 2;
