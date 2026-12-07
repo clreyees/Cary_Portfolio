@@ -1009,6 +1009,12 @@ html.has-cursor button { cursor: none; }
   clip-path: inset(0 var(--inset));
 }
 .case-lead--video .media__inner { will-change: transform; }
+/* A 4:3 lead video: kept whole and centred, no taller than the screen */
+.case-lead--43 {
+  aspect-ratio: 4 / 3;
+  width: min(100%, calc(86svh * 4 / 3));
+  margin-inline: auto;
+}
 .video-controls {
   position: absolute;
   z-index: 2;

@@ -69,13 +69,19 @@
         <p class="lede case-hero__dek">Placeholder. One sentence on the client, the channel and the outcome.</p>
       </header>
 
-      <!-- EDIT: lead image -->
-      <div class="case-lead media">
-        <div class="media__inner" data-parallax>
-          <img src="../assets/images/work-crm-01.webp"
-                   srcset="../assets/images/work-crm-01-600.webp 600w, ../assets/images/work-crm-01.webp 1200w"
-                   sizes="100vw" width="1200" height="1500"
-                   alt="A plaster sphere resting on a plinth in soft studio light" fetchpriority="high" decoding="async">
+      <!-- EDIT: lead video
+           Plays muted on a loop from 0:04 of the original; visitors can unmute
+           or pause it. 4:3, shown at its full 960x720 resolution. -->
+      <div class="case-lead case-lead--video case-lead--43 media" data-lead-video>
+        <div class="media__inner" data-video-drift>
+          <video src="../assets/video/freelance-snowdon.mp4"
+                 poster="../assets/images/freelance-snowdon-poster.webp"
+                 width="960" height="720" autoplay muted loop playsinline preload="auto"
+                 aria-label="Video: Ridgeline x Snowdon, a promo film of hikers on a rocky mountain ridge"></video>
+        </div>
+        <div class="video-controls">
+          <button class="video-controls__btn label" type="button" data-video-sound>Unmute</button>
+          <button class="video-controls__btn label" type="button" data-video-play>Pause</button>
         </div>
       </div>
 
