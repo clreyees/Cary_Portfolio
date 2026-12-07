@@ -854,6 +854,8 @@ html.has-cursor button { cursor: none; }
 }
 .about__figure { grid-column: 1 / 6; }
 .about__media { aspect-ratio: 3 / 4; }
+.about__link { display: block; }
+.about__link:focus-visible { outline-offset: -4px; }
 .about__figure figcaption { margin-top: 14px; }
 .about__body { grid-column: 7 / -1; padding-top: clamp(0px, 6vw, 96px); }
 .about__text { margin-top: clamp(32px, 4vw, 56px); max-width: 30em; }
