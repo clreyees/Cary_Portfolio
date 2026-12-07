@@ -139,9 +139,9 @@
       track.appendChild(clone);
       marquee.classList.add('is-ready');
 
-      // Movement: a slow drift, plus drag (mouse, pen or touch), the
-      // horizontal wheel (Logitech MX thumb wheel, trackpad swipe, Shift +
-      // wheel) and page scrolling with the normal wheel.
+      // Movement: a slow drift, plus drag (mouse, pen or touch), either
+      // wheel while the pointer is over the strip (including the Logitech MX
+      // thumb wheel and trackpad swipes), and page scrolling elsewhere.
       const seconds = parseFloat(getComputedStyle(marquee).getPropertyValue('--marquee-duration')) || 28;
       let loop = track.scrollWidth / 2;
       let x = 0;
@@ -194,12 +194,14 @@
       marquee.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') hover = true; });
       marquee.addEventListener('pointerleave', () => { hover = false; });
 
+      // Over the strip, both wheels move the strip and not the page
       marquee.addEventListener('wheel', (event) => {
-        const dx = event.deltaX || (event.shiftKey ? event.deltaY : 0);
-        if (!dx || Math.abs(dx) < Math.abs(event.deltaY) * (event.shiftKey ? 0 : 1)) return;
+        if (event.ctrlKey) return; // pinch to zoom
+        const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+        if (!delta) return;
         event.preventDefault();
         event.stopPropagation();
-        pending -= dx * (event.deltaMode === 1 ? 32 : 1);
+        pending -= delta * (event.deltaMode === 1 ? 32 : 1);
         fling = 0;
       }, { passive: false });
 
