@@ -1029,6 +1029,7 @@ html.has-cursor button { cursor: none; }
   transition: background-color 0.3s, border-color 0.3s;
 }
 .video-controls__btn:hover { background: var(--accent); border-color: var(--accent); }
+.video-controls__link { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
 .video-controls__btn:focus-visible { outline-color: var(--paper); outline-offset: 3px; }
 
 .case-meta {
