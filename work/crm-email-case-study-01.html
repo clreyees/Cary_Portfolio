@@ -157,22 +157,9 @@
 
       <!-- ===============================================================
            EDIT: GALLERY
-           Swap the image files and captions. Wide images: 16:9. Pairs: 4:5.
+           Swap the image files and captions. Pairs: 4:5. Then the testimonial video.
            =============================================================== -->
       <section class="case-gallery" aria-label="Project gallery">
-        <div class="case-gallery__full">
-          <figure>
-            <div class="media" data-reveal>
-              <div class="media__inner" data-parallax>
-                <img src="../assets/images/gallery-04.webp"
-                   srcset="../assets/images/gallery-04-1200.webp 1200w, ../assets/images/gallery-04.webp 2400w"
-                   sizes="100vw" width="2400" height="1350"
-                   alt="A plaster sphere on a low plinth, lit from the left" loading="lazy" decoding="async">
-              </div>
-            </div>
-            <figcaption class="label label--muted">Fig. 01 / Email design</figcaption>
-          </figure>
-        </div>
         <div class="case-gallery__pair wrap">
           <figure>
             <div class="media" data-reveal>
@@ -195,6 +182,25 @@
               </div>
             </div>
             <figcaption class="label label--muted">Fig. 03 / Results dashboard</figcaption>
+          </figure>
+        </div>
+        <!-- EDIT: TESTIMONIAL
+             A YouTube Short, embedded muted on a loop with Unmute and Pause
+             buttons. To change it, swap the video ID (SuWpOeJibnE) in the iframe
+             src (twice) and in both links. -->
+        <div class="case-gallery__clips wrap">
+          <figure class="clip" style="--ar: 0.5625">
+            <div class="clip__frame media" data-reveal data-yt-clip>
+              <a class="clip__fallback label" href="https://www.youtube.com/shorts/SuWpOeJibnE" target="_blank" rel="noopener" tabindex="-1">Watch the testimonial on YouTube <span aria-hidden="true">&nearr;</span></a>
+              <iframe src="https://www.youtube-nocookie.com/embed/SuWpOeJibnE?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=SuWpOeJibnE&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;enablejsapi=1"
+                      title="Video: client testimonial from the CEO and founder of a tech start-up" loading="lazy"
+                      allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              <div class="video-controls">
+                <button class="video-controls__btn label" type="button" data-yt-sound>Unmute</button>
+                <button class="video-controls__btn label" type="button" data-yt-play>Pause</button>
+              </div>
+            </div>
+            <figcaption class="clip__cap label label--muted"><span>Testimonial / CEO and founder, tech start-up</span> <a class="clip__link" href="https://www.youtube.com/shorts/SuWpOeJibnE" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">&nearr;</span></a></figcaption>
           </figure>
         </div>
       </section>

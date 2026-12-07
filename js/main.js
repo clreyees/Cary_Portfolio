@@ -868,6 +868,62 @@
     });
   }
 
+  // YouTube embeds (the testimonial): the same Unmute and Pause buttons as the
+  // other videos, sent to the player as commands. Plays only while on screen,
+  // and only one video on the page has sound at a time.
+  function initYouTube() {
+    $$('[data-yt-clip]').forEach((frame) => {
+      const iframe = $('iframe', frame);
+      const soundBtn = $('[data-yt-sound]', frame);
+      const playBtn = $('[data-yt-play]', frame);
+      if (!iframe || !soundBtn || !playBtn) return;
+      let muted = true;
+      let paused = reduceMQ.matches;
+      let held = paused; // paused by the visitor (or by reduced motion)
+
+      const send = (func) => {
+        if (iframe.contentWindow) {
+          iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*');
+        }
+      };
+      const sync = () => {
+        soundBtn.textContent = muted ? 'Unmute' : 'Mute';
+        playBtn.textContent = paused ? 'Play' : 'Pause';
+      };
+      const setPlaying = (on) => { paused = !on; send(on ? 'playVideo' : 'pauseVideo'); sync(); };
+      const setMuted = (on) => { muted = on; send(on ? 'mute' : 'unMute'); sync(); };
+
+      iframe.addEventListener('load', () => {
+        send(muted ? 'mute' : 'unMute');
+        if (paused) send('pauseVideo');
+      });
+      soundBtn.addEventListener('click', () => {
+        setMuted(!muted);
+        if (!muted) {
+          $$('video').forEach((v) => { v.muted = true; });
+          if (paused) { held = false; setPlaying(true); }
+        }
+      });
+      playBtn.addEventListener('click', () => {
+        held = !paused;
+        setPlaying(paused);
+      });
+      // Another video getting sound mutes this one
+      $$('video').forEach((v) => v.addEventListener('volumechange', () => {
+        if (!v.muted && !muted) setMuted(true);
+      }));
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          if (held) return;
+          if (entry.isIntersecting) { if (paused) setPlaying(true); }
+          else if (muted && !paused) setPlaying(false);
+        }, { threshold: 0.25 }).observe(frame);
+      }
+      sync();
+    });
+  }
+
   // Lead video on scroll: the frame opens out to full width as it rises,
   // and the picture drifts a little inside it
   function initVideoDrift() {
@@ -892,6 +948,7 @@
   initAnchors();
   initEnquiry();
   initVideos();
+  initYouTube();
   initCardVideos();
 
   const fontsReady = (document.fonts && document.fonts.ready)
