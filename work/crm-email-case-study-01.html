@@ -158,14 +158,14 @@
 
       <!-- ===============================================================
            EDIT: GALLERY
-           Swap the image files and captions. Pairs: 4:5. Then the testimonial video.
+           The short-form videos, then the testimonial.
            =============================================================== -->
       <section class="case-gallery" aria-label="Project gallery">
-        <div class="case-gallery__pair wrap">
-          <figure>
-            <!-- Plays muted while on screen; Unmute and Pause buttons -->
-            <div class="media" data-reveal data-clip>
-              <video src="../assets/video/freelance-tiktok-ad.mp4" poster="../assets/images/freelance-tiktok-ad-poster.webp" width="1080" height="1350" muted loop playsinline preload="metadata" aria-label="Video: a TikTok ad for a basketball training programme, a player dunking for the first time"></video>
+        <!-- EDIT: SHORT-FORM VIDEOS (vertical; each has its own Pause and Unmute buttons) -->
+        <div class="case-gallery__clips wrap">
+          <figure class="clip" style="--ar: 0.5625">
+            <div class="clip__frame media" data-reveal data-clip>
+              <video src="../assets/video/freelance-tiktok-ad.mp4" poster="../assets/images/freelance-tiktok-ad-poster.webp" width="1080" height="1920" muted loop playsinline preload="metadata" aria-label="Video: a TikTok ad for a basketball training programme, a player dunking for the first time"></video>
               <div class="video-controls">
                 <button class="video-controls__btn label" type="button" data-video-sound>Unmute</button>
                 <button class="video-controls__btn label" type="button" data-video-play>Pause</button>
@@ -173,16 +173,15 @@
             </div>
             <figcaption class="label label--muted">Fig. 02 / TikTok ad</figcaption>
           </figure>
-          <figure>
-            <div class="media" data-reveal>
-              <div class="media__inner" data-parallax>
-                <img src="../assets/images/gallery-02.webp"
-                   srcset="../assets/images/gallery-02-600.webp 600w, ../assets/images/gallery-02.webp 1200w"
-                   sizes="(min-width: 640px) 50vw, 100vw" width="1200" height="1500"
-                   alt="Sunlight through a six-pane window projected onto a dark wall" loading="lazy" decoding="async">
+          <figure class="clip" style="--ar: 0.5625">
+            <div class="clip__frame media" data-reveal data-clip>
+              <video src="../assets/video/freelance-roadblocks.mp4" poster="../assets/images/freelance-roadblocks-poster.webp" width="1080" height="1920" muted loop playsinline preload="metadata" aria-label="Video: Roadblocks in basketball, a short-form podcast clip on learning from failure"></video>
+              <div class="video-controls">
+                <button class="video-controls__btn label" type="button" data-video-sound>Unmute</button>
+                <button class="video-controls__btn label" type="button" data-video-play>Pause</button>
               </div>
             </div>
-            <figcaption class="label label--muted">Fig. 03 / Results dashboard</figcaption>
+            <figcaption class="label label--muted">Fig. 03 / Podcast clip: Roadblocks in basketball</figcaption>
           </figure>
         </div>
         <!-- EDIT: TESTIMONIAL

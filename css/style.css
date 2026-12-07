@@ -1104,8 +1104,7 @@ html.has-cursor button { cursor: none; }
 }
 .clip { flex: var(--ar) 1 0; min-width: 0; }
 .clip__frame { aspect-ratio: var(--ar); background: #111; }
-.clip__frame .video-controls,
-.case-gallery__pair [data-clip] .video-controls { right: clamp(12px, 1.6vw, 24px); }
+.clip__frame .video-controls { right: clamp(12px, 1.6vw, 24px); }
 .clip__cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; }
 .clip__link { color: var(--ink); text-decoration: none; border-bottom: 1px solid currentColor; white-space: nowrap; transition: color 0.3s; }
 .clip__link:hover { color: var(--accent); }
