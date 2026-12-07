@@ -24,7 +24,6 @@ Search the project for these and swap them for the real thing:
 | --- | --- | --- |
 | `YOUR_ACCESS_KEY` | contact form, near the end of `index.html` and of every page in `work/` | Your free Web3Forms access key, so messages reach your inbox (see "Contact form" below) |
 | `Year` | Selected Work cards and case pages | The real years |
-| `Client 06` | Experience marquee | A real company name or logo |
 | `CRM / Email case study` | cards 3 and 4, and `work/crm-email-case-study-01.html`, `-02.html` | Your CRM case studies |
 | Text in `[square brackets]` | case pages | Your own copy (these paragraphs are styled grey so you can spot them) |
 | All images in `assets/images/` | everywhere | Your photography (see section 3) |
