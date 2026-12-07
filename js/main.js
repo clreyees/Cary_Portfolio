@@ -128,12 +128,14 @@
         originals.forEach((item) => {
           const copy = item.cloneNode(true);
           copy.setAttribute('aria-hidden', 'true');
+          $$('a', copy).forEach((link) => { link.tabIndex = -1; });
           group.appendChild(copy);
         });
         guard += 1;
       }
       const clone = group.cloneNode(true);
       clone.setAttribute('aria-hidden', 'true');
+      $$('a', clone).forEach((link) => { link.tabIndex = -1; });
       track.appendChild(clone);
       marquee.classList.add('is-ready');
 
