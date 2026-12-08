@@ -6,8 +6,8 @@
 
   <!-- =====================================================================
        EDIT: SEO
-       Title, description and social preview. Once the site is live, change
-       og:image to the full URL, e.g. https://yourdomain.com/assets/images/og-image.jpg
+       Title, description, canonical URL, social preview and structured
+       data (JSON-LD). URLs are absolute on https://caryreyes.com/.
        ===================================================================== -->
   <title>Cary Reyes | CRM, Email & Content Marketer, London</title>
   <meta name="description" content="Cary Reyes is a London-based CRM, email marketing and content marketer who builds and optimises the systems that turn customer data into targeted communications, automated journeys and measurable business outcomes.">
@@ -18,11 +18,73 @@
   <meta property="og:site_name" content="Cary Reyes">
   <meta property="og:title" content="Cary Reyes | CRM, Email & Content Marketer">
   <meta property="og:description" content="Systems that turn customer data into targeted communications, automated journeys and measurable business outcomes.">
-  <meta property="og:image" content="assets/images/og-image.jpg">
+  <meta property="og:url" content="https://caryreyes.com/">
+  <meta property="og:image" content="https://caryreyes.com/assets/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="canonical" href="https://caryreyes.com/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://caryreyes.com/#website",
+      "url": "https://caryreyes.com/",
+      "name": "Cary Reyes",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@id": "https://caryreyes.com/#person"
+      }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://caryreyes.com/#profile",
+      "url": "https://caryreyes.com/",
+      "name": "Cary Reyes | CRM, Email & Content Marketer, London",
+      "isPartOf": {
+        "@id": "https://caryreyes.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://caryreyes.com/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://caryreyes.com/#person",
+      "name": "Cary Reyes",
+      "url": "https://caryreyes.com/",
+      "image": "https://caryreyes.com/assets/images/portrait.webp",
+      "jobTitle": "CRM, Automation and Content Marketer",
+      "description": "London-based CRM, email marketing and content marketer who builds and optimises the systems that turn customer data into targeted communications, automated journeys and measurable business outcomes.",
+      "email": "mailto:cary@twelvex.co.uk",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "London",
+        "addressCountry": "GB"
+      },
+      "knowsAbout": [
+        "CRM",
+        "Email marketing",
+        "Marketing automation",
+        "Lifecycle marketing",
+        "HubSpot",
+        "Content marketing",
+        "Copywriting",
+        "B2B marketing",
+        "LinkedIn marketing",
+        "Video production"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/cary-reyes/"
+      ]
+    }
+  ]
+}
+  </script>
 
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/images/favicon-32.png" sizes="32x32" type="image/png">
