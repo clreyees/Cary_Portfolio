@@ -1322,6 +1322,77 @@ html.is-enquiry-open .cursor { opacity: 0; }
 }
 
 
+/* 13c. Email sequence gallery (case study pages) ------------------------- */
+/* Each email is shown as an excerpt in a portrait frame. */
+.email-set { padding-top: clamp(96px, 11vw, 176px); }
+.email-set__intro {
+  margin-top: 14px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(44px, 5vw, 80px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.email-set__note { margin-top: 20px; max-width: 34em; color: var(--muted); }
+.email-set__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 72px) var(--col-gap);
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.email-card__frame {
+  aspect-ratio: 700 / 756;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--rule);
+}
+.email-card__frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.email-card__num { margin-top: 16px; color: var(--muted); }
+.email-card__title {
+  margin-top: 6px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(26px, 2vw, 34px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.email-card__desc { margin-top: 10px; font-size: 16px; line-height: 1.5; color: var(--muted); }
+
+/* Inline redaction marker for figures that can't be shared */
+.redacted {
+  display: inline-block;
+  padding: 0 0.45em;
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  vertical-align: 0.12em;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (max-width: 1099px) {
+  .email-set__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Phones and small tablets: a swipeable row */
+@media (max-width: 767px) {
+  .email-set__list {
+    display: flex;
+    gap: var(--col-gap);
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .email-set__list::-webkit-scrollbar { display: none; }
+  .email-card { flex: 0 0 72%; scroll-snap-align: start; }
+}
+
+
 /* 14. Motion states -------------------------------------------------------- */
 
 /* Hero intro runs in CSS so the first paint never waits for a script */
