@@ -107,11 +107,7 @@ const SETTINGS = {
 
 **Short-form clips.** Its gallery shows two podcast clips: `assets/video/breakthrough-clip-netflix.mp4` (square) and `assets/video/breakthrough-clip-cod.mp4` (vertical), each with a `-poster.webp` still in `assets/images`. They play muted while on screen, each has its own Unmute and Pause buttons, and only one plays with sound at a time. Set `--ar` on each `<figure class="clip">` to the clip's width divided by its height (`1` square, `0.5625` vertical) so they line up at the same height; the `EDIT: SHORT-FORM CLIPS` block shows how.
 
-**Hero video instead of a photo.** In `index.html`, replace the hero `<img>` with:
-
-```html
-<video src="assets/video/hero.mp4" autoplay muted loop playsinline poster="assets/images/hero.webp"></video>
-```
+**Hero video.** The home page hero is a short looping video: `assets/video/hero.mp4` (1440 wide, for screens 900px and up) and `assets/video/hero-900.mp4` (phones). `assets/images/hero-1200.webp` is the still shown while it loads, and visitors who turn off motion see the still instead (`hero.webp` on wide screens). To swap it, keep the same file names and a 4:3 shape. Keep each file under about 1MB: HandBrake's "Web" presets with a higher RF (quality) number make it smaller.
 
 
 ## 3. Images
@@ -122,7 +118,7 @@ Keep the same file names and you won't need to edit the HTML. Each image has a f
 
 | File | Shape | Full / small width |
 | --- | --- | --- |
-| `hero-3840.webp`, `hero.webp`, `hero-1200.webp` | 4:3 landscape | 3840 (4K) / 2400 / 1200 |
+| `hero.webp`, `hero-1200.webp` (stills for the hero video) | 4:3 landscape | 2400 / 1200 |
 | `portrait.webp`, `portrait-600.webp` | 3:4 portrait | 1200 / 600 |
 | `work-breakthrough-global`, `work-crm-02` (+ `-800`) | 4:3 landscape | 1600 / 800 |
 | `work-ooodles`, `work-crm-01` (+ `-600`) | 4:5 portrait | 1200 / 600 |

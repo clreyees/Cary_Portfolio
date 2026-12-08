@@ -1125,6 +1125,8 @@
       if (reduceMQ.matches) {
         video.removeAttribute('autoplay');
         video.pause();
+        // Wide screens get the sharper still while the video stays paused.
+        if (video.dataset.posterLarge && window.innerWidth >= 900) video.poster = video.dataset.posterLarge;
         return;
       }
       if (!('IntersectionObserver' in window)) return;

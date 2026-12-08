@@ -169,11 +169,11 @@
          EDIT: 00 / HERO
          - Keep the second headline line short (one word): it sits beside
            the image on desktop. <em> sets the italic word.
-         - Hero image: replace assets/images/hero-3840.webp (4K, for large
-           and high-resolution screens), hero.webp (2400 wide) and
-           hero-1200.webp (phones). Keep width/height matching its shape.
-           For a video, swap the <img> for:
-           <video src="assets/video/hero.mp4" autoplay muted loop playsinline poster="assets/images/hero.webp"></video>
+         - Hero video: assets/video/hero.mp4 (1440 wide, screens 900px and
+           up) and hero-900.mp4 (phones). The poster, hero-1200.webp, shows
+           while it loads; with reduced motion the video stays paused on the
+           still (hero.webp on wide screens). Keep width/height matching its
+           shape (4:3).
          - "Contact me" opens the contact form (EDIT: CONTACT FORM, near the
            end of this file). Any link with data-enquiry-open does the same.
          ================================================================= -->
@@ -197,16 +197,14 @@
           <div class="hero__slot" data-hero-slot>
             <div class="hero__media" data-hero-media>
               <div class="hero__media-inner" data-hero-media-inner>
-                <picture>
-                  <source media="(prefers-reduced-motion: reduce)"
-                          srcset="assets/images/hero-1200.webp 1200w, assets/images/hero.webp 2400w, assets/images/hero-3840.webp 3840w"
-                          sizes="100vw">
-                  <img src="assets/images/hero-anim.webp"
-                       srcset="assets/images/hero-anim-900.webp 900w, assets/images/hero-anim.webp 1440w"
-                       sizes="100vw" width="1440" height="1080"
-                       alt="Slideshow: visitors in silhouette at a long, curved gallery window; Cary standing among Joshua trees in the desert"
-                       fetchpriority="high">
-                </picture>
+                <video autoplay muted loop playsinline preload="auto"
+                       poster="assets/images/hero-1200.webp" data-poster-large="assets/images/hero.webp"
+                       width="1440" height="1080" role="img"
+                       aria-label="Slideshow: visitors in silhouette at a long, curved gallery window; Cary standing among Joshua trees in the desert"
+                       data-card-video>
+                  <source src="assets/video/hero.mp4" type="video/mp4" media="(min-width: 900px)">
+                  <source src="assets/video/hero-900.mp4" type="video/mp4">
+                </video>
               </div>
             </div>
           </div>
