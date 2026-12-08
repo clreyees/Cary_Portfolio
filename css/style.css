@@ -1090,15 +1090,20 @@ html.has-cursor button { cursor: none; }
 .video-controls {
   position: absolute;
   z-index: 2;
-  top: clamp(12px, 1.6vw, 24px);
+  top: clamp(8px, 1.2vw, 16px);
   right: calc(var(--gutter) + var(--inset));
   display: flex;
-  gap: 8px;
+  gap: 6px;
   animation: fadeIn 0.6s ease 1.2s both;
 }
+/* Small buttons so they don't cover the video. The ::after strip keeps a
+   44px-tall tap area. */
 .video-controls__btn {
-  min-height: 44px;
-  padding: 0 16px;
+  position: relative;
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
   color: var(--paper);
   background: rgba(17, 17, 17, 0.6);
   border: 1px solid rgba(245, 242, 236, 0.4);
@@ -1109,6 +1114,12 @@ html.has-cursor button { cursor: none; }
 .video-controls__btn:hover { background: var(--accent); border-color: var(--accent); }
 .video-controls__link { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
 .video-controls__btn:focus-visible { outline-color: var(--paper); outline-offset: 3px; }
+.video-controls__btn::after { content: ""; position: absolute; inset: -8px 0; }
+@media (max-width: 600px) {
+  .video-controls { gap: 4px; }
+  .video-controls__btn { min-height: 24px; padding: 0 7px; font-size: 9px; letter-spacing: 0.08em; }
+  .video-controls__btn::after { inset: -10px 0; }
+}
 
 .case-meta {
   display: grid;
@@ -1189,7 +1200,7 @@ html.has-cursor button { cursor: none; }
 }
 .clip { flex: var(--ar) 1 0; min-width: 0; }
 .clip__frame { aspect-ratio: var(--ar); background: #111; }
-.clip__frame .video-controls { right: clamp(12px, 1.6vw, 24px); }
+.clip__frame .video-controls { right: clamp(8px, 1.2vw, 16px); }
 .clip__cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; }
 .clip__link { color: var(--ink); text-decoration: none; border-bottom: 1px solid currentColor; white-space: nowrap; transition: color 0.3s; }
 .clip__link:hover { color: var(--accent); }
