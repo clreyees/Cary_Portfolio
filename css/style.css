@@ -1118,6 +1118,19 @@ html.has-cursor button { cursor: none; }
 .case-gallery__pair .media { aspect-ratio: 4 / 5; }
 .case-gallery figcaption { margin-top: 12px; }
 .case-gallery__full figcaption { padding-inline: var(--gutter); }
+/* A full email shown whole on a toned band, not cropped to the frame */
+.case-gallery__full .media.media--email {
+  aspect-ratio: auto;
+  padding: clamp(32px, 6vw, 96px) var(--gutter);
+}
+.media--email .media__inner { position: static; }
+.media.media--email img {
+  display: block;
+  width: min(100%, 600px);
+  height: auto;
+  margin-inline: auto;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 16px 48px rgb(0 0 0 / 0.10);
+}
 
 /* Short-form clips: each figure grows by its aspect ratio (--ar), so a square
    and a vertical clip sit side by side at the same height, capped to the screen */
