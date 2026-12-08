@@ -905,8 +905,7 @@ html.has-cursor button { cursor: none; }
 }
 .pullquote figcaption { margin-top: 28px; color: var(--muted); }
 
-/* Testimonials: the quotes drift past as a marquee (section 10), one full
-   loop every --marquee-duration. Without motion they stack instead. */
+/* Testimonials: a native sideways scroller, one full-width quote per slide */
 .quotes {
   margin-top: var(--section-space);
   padding-top: clamp(28px, 3vw, 44px);
@@ -919,28 +918,49 @@ html.has-cursor button { cursor: none; }
   gap: 16px;
   margin-bottom: clamp(28px, 3.5vw, 56px);
 }
-.marquee.quotes__marquee {
-  --marquee-duration: 35s;
-  margin-top: 0;
-  padding-block: 0;
-  border-block: 0;
+.quotes__nav { display: flex; align-items: center; gap: 10px; }
+.quotes__count { margin-right: 8px; font-variant-numeric: tabular-nums; }
+.quotes__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  font-size: 16px;
+  cursor: pointer;
+  transition: border-color 0.3s, opacity 0.3s;
 }
-.quotes__item { font-size: clamp(40px, 5.4vw, 96px); line-height: 1; }
-.quotes__item::after { margin-inline: clamp(40px, 5vw, 96px); }
-/* The credit follows its quote on the same line, so it passes by with it */
-.quotes__item figure { display: flex; align-items: baseline; gap: clamp(16px, 2vw, 32px); }
-.quotes__item figcaption { font-style: normal; color: var(--muted); }
-.quotes__item figcaption::before { content: "\2014\00a0"; }
-.quotes__marquee:not(.is-ready) .quotes__item figure { display: block; }
-.quotes__marquee:not(.is-ready) .quotes__item figcaption { margin-top: 20px; }
-.quotes__marquee:not(.is-ready) .marquee__track { width: auto; }
-.quotes__marquee:not(.is-ready) .marquee__group {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: clamp(40px, 5vw, 72px);
+.quotes__btn:hover:not(:disabled) { border-color: var(--ink); }
+.quotes__btn:disabled { opacity: 0.3; cursor: default; }
+.quotes__track {
+  display: flex;
+  gap: clamp(32px, 5vw, 96px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
 }
-.quotes__marquee:not(.is-ready) .quotes__item { white-space: normal; }
-.quotes__marquee:not(.is-ready) .quotes__item::after { content: none; }
+.quotes__track::-webkit-scrollbar { display: none; }
+.quotes__track:focus-visible { outline: 1px solid var(--ink); outline-offset: 8px; }
+.quotes__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.quotes__slide p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(34px, 4.8vw, 88px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.quotes__slide figcaption { margin-top: 28px; color: var(--muted); }
 
 @media (max-width: 899px) {
   .about__figure, .about__body { grid-column: 1 / -1; }

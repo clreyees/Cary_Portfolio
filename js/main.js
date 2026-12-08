@@ -197,9 +197,6 @@
       // Over the strip, both wheels move the strip and not the page
       marquee.addEventListener('wheel', (event) => {
         if (event.ctrlKey) return; // pinch to zoom
-        // Strips marked data-marquee-x-wheel only take sideways wheel moves,
-        // so the page still scrolls past them
-        if (marquee.hasAttribute('data-marquee-x-wheel') && Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
         const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
         if (!delta) return;
         event.preventDefault();
@@ -469,6 +466,49 @@
   // Script web app that saves each request to a Google Sheet and emails a
   // copy (see README). Until the web app URL is set as the form's action,
   // it opens the visitor's email app with their details filled in.
+  // Testimonials: Previous/Next buttons and arrow keys move one quote at a
+  // time through the native scroller; the counter follows the scroll position
+  function initQuotes() {
+    $$('[data-quotes]').forEach((root) => {
+      const track = $('[data-quotes-track]', root);
+      const slides = $$('.quotes__slide', track);
+      const prev = $('[data-quotes-prev]', root);
+      const next = $('[data-quotes-next]', root);
+      const current = $('[data-quotes-current]', root);
+      if (!track || !slides.length) return;
+
+      const index = () => {
+        const left = track.scrollLeft;
+        let best = 0;
+        slides.forEach((s, i) => {
+          if (Math.abs(s.offsetLeft - track.offsetLeft - left) < Math.abs(slides[best].offsetLeft - track.offsetLeft - left)) best = i;
+        });
+        return best;
+      };
+      const go = (i) => {
+        const target = slides[Math.max(0, Math.min(slides.length - 1, i))];
+        track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: reduceMQ.matches ? 'auto' : 'smooth' });
+      };
+      const update = () => {
+        const i = index();
+        const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+        if (current) current.textContent = String((atEnd ? slides.length - 1 : i) + 1).padStart(2, '0');
+        if (prev) prev.disabled = track.scrollLeft <= 2;
+        if (next) next.disabled = atEnd;
+      };
+
+      prev?.addEventListener('click', () => go(index() - 1));
+      next?.addEventListener('click', () => go(index() + 1));
+      track.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(index() + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(index() - 1); }
+      });
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    });
+  }
+
   function initAuditForm() {
     const form = $('[data-audit-form]');
     if (!form) return;
@@ -1172,6 +1212,7 @@
   initAnchors();
   initEnquiry();
   initAuditForm();
+  initQuotes();
   initVideos();
   initYouTube();
   initCardVideos();

@@ -451,32 +451,32 @@
           </div>
         </div>
 
-        <!-- EDIT: testimonials. They drift past like the Experience strip;
-             one <li> per quote. --marquee-duration in css/style.css sets
-             the seconds for one full loop. -->
-        <div class="quotes" data-fade>
+        <!-- EDIT: testimonials. A sideways-scrolling row, one quote per <li>.
+             Add a <figcaption class="label"> after the blockquote to credit
+             someone, and update the total in the counter (/ 02). -->
+        <div class="quotes" data-quotes data-fade>
           <div class="quotes__head">
-            <p class="label" id="testimonials-title">Testimonials</p>
-            <button class="label label--muted marquee-toggle" type="button" aria-pressed="false" data-marquee-toggle hidden>Pause</button>
-          </div>
-          <div class="marquee quotes__marquee" data-marquee data-marquee-x-wheel role="region" aria-labelledby="testimonials-title">
-            <div class="marquee__track">
-              <ul class="marquee__group">
-                <li class="marquee__item quotes__item">
-                  <figure>
-                    <blockquote><p>&ldquo;He understands how to follow a brief and meet deadlines, working quickly and effectively.&rdquo;</p></blockquote>
-                    <figcaption class="label">Zannah Ryabchuk, CEO, Breakthrough Global</figcaption>
-                  </figure>
-                </li>
-                <li class="marquee__item quotes__item">
-                  <figure>
-                    <blockquote><p>&ldquo;Cary&rsquo;s approach is data-driven, focusing on ROI with a blend of creativity and analytics.&rdquo;</p></blockquote>
-                    <figcaption class="label">John C., Founder, Cyberneticsalez</figcaption>
-                  </figure>
-                </li>
-              </ul>
+            <p class="label">Testimonials</p>
+            <div class="quotes__nav">
+              <p class="label label--muted quotes__count" aria-hidden="true"><span data-quotes-current>01</span> / 02</p>
+              <button class="quotes__btn" type="button" data-quotes-prev aria-label="Previous testimonial"><span aria-hidden="true">&larr;</span></button>
+              <button class="quotes__btn" type="button" data-quotes-next aria-label="Next testimonial"><span aria-hidden="true">&rarr;</span></button>
             </div>
           </div>
+          <ul class="quotes__track" data-quotes-track tabindex="0" role="region" aria-label="Testimonials (scroll sideways or use the arrow keys)">
+            <li class="quotes__slide">
+              <figure>
+                <blockquote><p>&ldquo;He understands how to follow a brief and meet deadlines, working quickly and effectively.&rdquo;</p></blockquote>
+                <figcaption class="label">Zannah Ryabchuk, CEO, Breakthrough Global</figcaption>
+              </figure>
+            </li>
+            <li class="quotes__slide">
+              <figure>
+                <blockquote><p>&ldquo;Cary&rsquo;s approach is data-driven, focusing on ROI with a blend of creativity and analytics.&rdquo;</p></blockquote>
+                <figcaption class="label">John C., Founder, Cyberneticsalez</figcaption>
+              </figure>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
