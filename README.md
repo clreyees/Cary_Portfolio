@@ -79,6 +79,15 @@ If you change the script later, use **Deploy > Manage deployments**, edit the de
 
 Bots that fill in the hidden checkbox get a normal "sent" reply but nothing is saved.
 
+### Analytics and cookie banner
+
+Google Analytics (GA4, `G-6M6XCD2Q0W`) and Microsoft Clarity (`zq0w3it57c`) are set up in the `<head>` of every page. Neither loads, and no analytics cookies are set, until a visitor clicks **Accept** on the cookie banner, as UK GDPR and PECR require. GA4 uses Google Consent Mode.
+
+- The banner is built by `js/consent.js`; its wording is in `TEXT` at the top. Accept and Reject carry equal weight.
+- The choice is saved on the visitor's device for 12 months, then the banner asks again.
+- "Cookie settings" in each footer reopens it. Choosing Reject later removes the GA and Clarity cookies.
+- To add analytics to a new page, copy the `Analytics:` block from the `<head>` of `index.html` and the `consent.js` script tag from the end of the page.
+
 ### Motion settings
 
 At the top of `js/main.js`:

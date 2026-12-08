@@ -4,13 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- Google Analytics (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6M6XCD2Q0W"></script>
+  <!-- Analytics: Google Analytics (GA4) and Microsoft Clarity. Neither
+       loads until the visitor clicks Accept on the cookie banner
+       (js/consent.js); GA4 uses Google Consent Mode. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     gtag('js', new Date());
     gtag('config', 'G-6M6XCD2Q0W');
+
+    window.loadAnalytics = function () {
+      if (window.analyticsLoaded) return;
+      window.analyticsLoaded = true;
+
+      // Google Analytics (GA4)
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+      var ga = document.createElement('script');
+      ga.async = true;
+      ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-6M6XCD2Q0W';
+      document.head.appendChild(ga);
+
+      // Microsoft Clarity
+      (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "zq0w3it57c");
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    };
+
+    // Returning visitors who accepted in the last 12 months
+    try {
+      if (localStorage.getItem('cookie-consent') === 'granted' &&
+          Date.now() - Number(localStorage.getItem('cookie-consent-date')) < 31536000000) {
+        window.loadAnalytics();
+      }
+    } catch (e) {}
   </script>
   <title>Page not found | Cary Reyes</title>
   <meta name="robots" content="noindex">
@@ -35,5 +65,6 @@
     <h1 class="display">Lost the <em>thread</em>.</h1>
     <p><a class="text-link label" href="/">Back to the homepage <span aria-hidden="true">&rarr;</span></a></p>
   </main>
+  <script src="/js/consent.js" defer></script>
 </body>
 </html>
