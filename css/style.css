@@ -532,18 +532,8 @@ html.has-cursor button { cursor: none; }
 }
 .stat__link:hover { color: var(--accent); }
 .stat__link:hover .stat__arrow { transform: translate(0.15em, -0.15em); }
-/* Hero stats: four across, a touch smaller; a word value ("B2B Fintech & SaaS") wraps
-   onto two lines; two by two on mid-size screens */
-.hero__stats .stat__value { font-size: clamp(44px, 4.4vw, 84px); white-space: normal; text-wrap: balance; }
-@media (min-width: 1200px) {
-  .hero__stats .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-@media (min-width: 900px) and (max-width: 1199px) {
-  .hero__stats .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero__stats .stat:nth-child(3) { border-left: 0; padding-left: 0; }
-  .hero__stats .stat:nth-child(n+3) { border-top: 1px solid var(--rule); }
-  .hero__stats .stat__value { font-size: clamp(56px, 6.8vw, 84px); }
-}
+/* Hero stats: three across (one column on phones), a touch smaller */
+.hero__stats .stat__value { font-size: clamp(44px, 5vw, 84px); white-space: normal; text-wrap: balance; }
 
 @media (max-width: 899px) {
   .hero__stage { height: auto; min-height: 100vh; min-height: 100svh; }
