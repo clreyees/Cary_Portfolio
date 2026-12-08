@@ -22,8 +22,7 @@ Search the project for these and swap them for the real thing:
 
 | Find | Where | Replace with |
 | --- | --- | --- |
-| `YOUR_ACCESS_KEY` | contact form, near the end of `index.html` and of every page in `work/` | Your free Web3Forms access key, so messages reach your inbox (see "Contact form" below) |
-| `YOUR_APPS_SCRIPT_URL` | audit form in `free-email-audit.html` | Your Google Apps Script web app URL, so audit requests are saved to your Google Sheet (see "Free email audit form" below) |
+| `YOUR_APPS_SCRIPT_URL` | `FORMS_ENDPOINT` near the top of `js/main.js` | Your Google Apps Script web app URL, so contact messages and audit requests are saved to your Google Sheet and emailed to you (see "Forms" below) |
 | `Year` | Selected Work cards and case pages | The real years |
 | `CRM / Email case study` | cards 3 and 4, and `work/freelance-work.html`, `work/sample-email-copy.html` | Your CRM case studies |
 | Text in `[square brackets]` | case pages | Your own copy (these paragraphs are styled grey so you can spot them) |
@@ -49,13 +48,9 @@ All content lives in the HTML. Every editable block starts with a comment that b
 
 "Contact me" opens a panel where visitors leave their full name, email and an optional message. It's in the hero and at the top of the contact list on every page. Name and email are required, and the email address is checked before anything is sent.
 
-To have messages emailed to you (free, up to 250 a month, no account or card needed):
+Each message is saved to the "Contact messages" tab of your private Google Sheet, with the page it was sent from, and emailed to you. See "Forms" below to set it up.
 
-1. Go to [web3forms.com](https://web3forms.com), enter your email address and create an access key. It arrives in your inbox.
-2. Search the project for `YOUR_ACCESS_KEY` (it's in `index.html` and each page in `work/`) and paste your key in its place. The key is designed to sit in public HTML, so this is safe.
-3. Publish, then send yourself a test message. Check your spam folder for the first one.
-
-Until the key is in, "Send message" opens the visitor's own email app with their name, email and message filled in, addressed to the `data-fallback-email` on the form (cary@twelvex.co.uk).
+Until it's set up, "Send message" opens the visitor's own email app with their name, email and message filled in, addressed to the `data-fallback-email` on the form (cary@twelvex.co.uk).
 
 The wording of the panel (heading, intro, labels, error messages and the thank-you note) is all in the `EDIT: CONTACT FORM` block in `index.html`. To open the form from another link or button, add `data-enquiry-open` to it.
 
@@ -65,18 +60,24 @@ Each case study has its own copy of the form; on Breakthrough Global, "More" und
 
 `free-email-audit.html` offers a free email audit. Visitors leave their full name, business and email; all three are required and the email address is checked. "Free email audit" under Projects on the home page links to it. The page ends with a "Your data" privacy notice (UK GDPR): keep it in line with what you actually do.
 
-Requests are saved to a Google Sheet that only you can open, and each one is also emailed to you. It's free and runs on your Google account; the code is in `tools/free-email-audit.gs`. To set it up (about five minutes):
+Each request is saved to the "Audit requests" tab of your private Google Sheet and emailed to you. See "Forms" below to set it up.
 
-1. Create a new Google Sheet, for example "Free email audit requests".
-2. In the sheet, choose **Extensions > Apps Script**. Delete the sample code, paste in the whole of `tools/free-email-audit.gs` and save. To send the email copy somewhere else, change `NOTIFY_EMAIL` at the top.
-3. Choose **Deploy > New deployment**, pick **Web app** as the type, set **Execute as: Me** and **Who has access: Anyone**, then **Deploy** and allow access. "Anyone" only lets people send requests in; nobody else can open the sheet.
-4. Copy the web app URL (it ends in `/exec`) and paste it into `free-email-audit.html` in place of `YOUR_APPS_SCRIPT_URL`.
-5. To keep the "12 months" promise in the notice, open **Triggers** (the clock icon), add a trigger for `purgeOldRequests`, choose **Time-driven** and **Month timer**. It deletes requests older than 12 months.
-6. Publish, then send yourself a test request. A new tab called "Audit requests" appears in the sheet with the first one.
+Until it's set up, the button opens the visitor's own email app with their details filled in, addressed to the `data-fallback-email` on the form (cary@twelvex.co.uk). The page's wording is in its `EDIT:` blocks.
+
+### Forms: where messages are saved
+
+Both forms (the contact form on every page and the free email audit form) send to one Google Apps Script web app on your Google account. It saves every submission to a Google Sheet that only you can open, one tab per form, and emails you a copy with Reply-To set to the visitor. It's free; the code is in `tools/website-forms.gs`. To set it up once for the whole site (about five minutes):
+
+1. Create a new Google Sheet, for example "Website enquiries".
+2. In the sheet, choose **Extensions > Apps Script**. Delete the sample code, paste in the whole of `tools/website-forms.gs` and save. To send the email copies somewhere else, change `NOTIFY_EMAIL` at the top.
+3. Choose **Deploy > New deployment**, pick **Web app** as the type, set **Execute as: Me** and **Who has access: Anyone**, then **Deploy** and allow access. "Anyone" only lets people send messages in; nobody else can open the sheet.
+4. Copy the web app URL (it ends in `/exec`) and paste it into `js/main.js` in place of `YOUR_APPS_SCRIPT_URL` (`FORMS_ENDPOINT`, near the top).
+5. To keep the "12 months" promise on the forms, open **Triggers** (the clock icon), add a trigger for `purgeOldEntries`, choose **Time-driven** and **Month timer**. It deletes entries older than 12 months from both tabs.
+6. Publish, then send yourself a test message and a test audit request. The tabs "Contact messages" and "Audit requests" appear in the sheet with the first ones.
 
 If you change the script later, use **Deploy > Manage deployments**, edit the deployment and choose **New version**, so the URL stays the same.
 
-Until the URL is in, the button opens the visitor's own email app with their details filled in, addressed to the `data-fallback-email` on the form (cary@twelvex.co.uk). The page's wording is in its `EDIT:` blocks.
+Bots that fill in the hidden checkbox get a normal "sent" reply but nothing is saved.
 
 ### Motion settings
 

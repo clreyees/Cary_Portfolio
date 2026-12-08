@@ -127,16 +127,17 @@
 
         <!-- ===============================================================
              EDIT: FREE EMAIL AUDIT FORM
-             Requests are saved to a Google Sheet that you own, and each one
-             also arrives in your inbox. Set-up takes about five minutes:
-             follow "Free email audit form" in README.md, then paste your
-             web app URL below in place of YOUR_APPS_SCRIPT_URL.
+             Requests are saved to the "Audit requests" tab of your private
+             Google Sheet, and each one also arrives in your inbox. Set-up is
+             once for the whole site: see "Forms" in README.md, then paste
+             your web app URL into FORMS_ENDPOINT at the top of js/main.js.
              Until then, the button opens the visitor's own email app with
              their details filled in, addressed to data-fallback-email.
              =============================================================== -->
         <div class="audit__form-wrap" id="audit-form">
-          <form class="enquiry__form audit__form" action="YOUR_APPS_SCRIPT_URL" method="POST" novalidate
+          <form class="enquiry__form audit__form" action="mailto:cary@twelvex.co.uk" method="POST" novalidate
                 data-audit-form data-fallback-email="cary@twelvex.co.uk">
+            <input type="hidden" name="form" value="audit">
             <input type="hidden" name="source" value="Portfolio: free email audit">
             <input class="enquiry__trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -241,10 +242,10 @@
 
   <!-- =================================================================
        EDIT: CONTACT FORM (opens from "Contact me" in the contact list)
-       Messages are emailed to you by Web3Forms (free, 250 a month):
-       1. Go to web3forms.com, enter your email address and create an
-          access key. It arrives in your inbox.
-       2. Paste it below in place of YOUR_ACCESS_KEY.
+       Messages are saved to the "Contact messages" tab of your private
+       Google Sheet, and each one is emailed to you. Set-up is once for
+       the whole site: see "Forms" in README.md, then paste your web app
+       URL into FORMS_ENDPOINT at the top of js/main.js.
        Until then, "Send" opens the visitor's own email app with their
        details filled in, addressed to data-fallback-email.
        ================================================================= -->
@@ -257,11 +258,9 @@
 
       <h2 class="enquiry__title" id="enquiry-title">Get in <em>touch</em>.</h2>
 
-      <form class="enquiry__form" action="https://api.web3forms.com/submit" method="POST" novalidate
+      <form class="enquiry__form" action="mailto:cary@twelvex.co.uk" method="POST" novalidate
             data-enquiry-form data-fallback-email="cary@twelvex.co.uk">
-        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
-        <input type="hidden" name="subject" value="New message from your portfolio">
-        <input type="hidden" name="from_name" value="Cary Reyes portfolio">
+        <input type="hidden" name="form" value="contact">
         <input class="enquiry__trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
 
         <p class="enquiry__lede">Leave your name and email, and a line about what you have in mind. I&rsquo;ll get back to you.</p>
@@ -289,6 +288,8 @@
           <button class="btn btn--solid" type="submit" data-enquiry-submit>Send message <span aria-hidden="true">&rarr;</span></button>
           <p class="enquiry__status" role="status" data-enquiry-status></p>
         </div>
+
+        <p class="audit__small enquiry__small">Your details are kept private, used only to reply to you, never shared, and deleted after 12 months.</p>
       </form>
 
       <div class="enquiry__done" tabindex="-1" hidden data-enquiry-done>

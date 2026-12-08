@@ -38,6 +38,13 @@
     timeZone: 'Europe/London',
   };
 
+  // Forms: your Google Apps Script web app URL (it ends in /exec). The
+  // contact form and the free email audit form both save to your private
+  // Google Sheet through it, and email you a copy. See "Forms" in README.md.
+  // Until it's set, the forms open the visitor's own email app instead.
+  const FORMS_ENDPOINT = 'YOUR_APPS_SCRIPT_URL';
+  const formsEndpoint = /^https:\/\//.test(FORMS_ENDPOINT) ? FORMS_ENDPOINT : '';
+
 
   /* ------------------------------------------------------------------------
      Helpers
@@ -427,12 +434,12 @@
       data.set('name', name);
       data.set('email', email);
       data.set('message', message);
+      data.set('page', window.location.pathname);
 
-      // No access key yet: hand over to the visitor's email app
-      const key = String(data.get('access_key') || '');
-      if (!key || /^YOUR_/i.test(key)) {
+      // No web app yet: hand over to the visitor's email app
+      if (!formsEndpoint) {
         const body = [`Name: ${name}`, `Email: ${email}`].concat(message ? ['', message] : []).join('\r\n');
-        window.location.href = `mailto:${fallbackEmail}?subject=${encodeURIComponent(data.get('subject') || 'Hello')}&body=${encodeURIComponent(body)}`;
+        window.location.href = `mailto:${fallbackEmail}?subject=${encodeURIComponent('New message from your portfolio')}&body=${encodeURIComponent(body)}`;
         showDone(name, true);
         return;
       }
@@ -442,14 +449,14 @@
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 15000);
       try {
-        const res = await fetch(form.action, {
+        // Form-encoded, so the browser sends it without a CORS preflight
+        const res = await fetch(formsEndpoint, {
           method: 'POST',
-          body: data,
-          headers: { Accept: 'application/json' },
+          body: new URLSearchParams(data),
           signal: controller.signal,
         });
         const json = await res.json().catch(() => ({}));
-        if (!res.ok || json.success === false) throw new Error(json.message || `HTTP ${res.status}`);
+        if (!res.ok || json.ok !== true) throw new Error(json.error || `HTTP ${res.status}`);
         setStatus('');
         showDone(name, false);
       } catch (err) {
@@ -462,10 +469,6 @@
   }
 
 
-  // Free email audit form (free-email-audit.html). Posts to a Google Apps
-  // Script web app that saves each request to a Google Sheet and emails a
-  // copy (see README). Until the web app URL is set as the form's action,
-  // it opens the visitor's email app with their details filled in.
   // Testimonials: Previous/Next buttons and arrow keys move one quote at a
   // time through the native scroller; the counter follows the scroll position
   function initQuotes() {
@@ -509,6 +512,10 @@
     });
   }
 
+  // Free email audit form (free-email-audit.html). Posts to the Google Apps
+  // Script web app in FORMS_ENDPOINT, which saves each request to your
+  // Google Sheet and emails a copy (see README). Until it's set, it opens
+  // the visitor's email app with their details filled in.
   function initAuditForm() {
     const form = $('[data-audit-form]');
     if (!form) return;
@@ -519,7 +526,7 @@
     const doneText = $('[data-audit-done-text]');
     const required = $$('.field__input[required]', form);
     const fallbackEmail = form.dataset.fallbackEmail || '';
-    const endpoint = form.getAttribute('action') || '';
+    const endpoint = formsEndpoint;
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     let busy = false;
 
