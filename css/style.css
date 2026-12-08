@@ -1026,6 +1026,8 @@ html.has-cursor button { cursor: none; }
   margin: 12px auto 0;
   padding-inline: clamp(0px, calc(var(--gutter) - (100vw - 86svh * 4 / 3) / 2), var(--gutter));
 }
+/* A caption under a full-width lead video sits on the page gutter */
+.case-lead__cap.wrap { width: 100%; padding-inline: var(--gutter); }
 .video-controls {
   position: absolute;
   z-index: 2;
