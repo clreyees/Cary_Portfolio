@@ -13,7 +13,7 @@
    10. Clients marquee
    11. About and pull quote
    12. Contact and footer
-   13. Case study pages
+   13. Case study pages (13b contact form, 13c email gallery, 13d free email audit)
    14. Motion states
    15. Reduced motion
    ========================================================================== */
@@ -1392,6 +1392,76 @@ html.is-enquiry-open .cursor { opacity: 0; }
   }
   .email-set__list::-webkit-scrollbar { display: none; }
   .email-card { flex: 0 0 72%; scroll-snap-align: start; }
+}
+
+
+/* 13d. Free email audit page ---------------------------------------------- */
+.audit__body { row-gap: clamp(56px, 7vw, 96px); align-items: start; }
+.audit__what { grid-column: 1 / 7; }
+.audit__form-wrap {
+  grid-column: 8 / -1;
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  padding-top: 14px;
+  border-top: 1px solid var(--ink);
+}
+.audit__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 56px) var(--col-gap);
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.audit__list li {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+.audit__item-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--fs-h3);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.audit__list p { color: var(--muted); }
+.audit__form { margin-top: 0; }
+.audit__small { font-size: 15px; line-height: 1.5; color: var(--muted); }
+.audit__small .text-link { padding-bottom: 1px; }
+.audit__done { padding-block: clamp(24px, 4vw, 48px); }
+html.has-cursor .audit__form .field__input { cursor: text; }
+
+.audit__privacy { padding-top: var(--section-space); }
+.audit__privacy-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: 32px;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.audit__privacy-title {
+  grid-column: 1 / 6;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(40px, 4.4vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.audit__privacy-text { grid-column: 7 / -1; max-width: 38em; }
+.audit__privacy-text > * + * { margin-top: 1em; }
+.audit__privacy-text strong { font-weight: 500; }
+.audit__privacy-text .text-link { display: inline; padding-bottom: 1px; }
+
+@media (max-width: 899px) {
+  .audit__what,
+  .audit__form-wrap,
+  .audit__privacy-title,
+  .audit__privacy-text { grid-column: 1 / -1; }
+  .audit__form-wrap { position: static; }
+}
+@media (max-width: 559px) {
+  .audit__list { grid-template-columns: 1fr; }
 }
 
 

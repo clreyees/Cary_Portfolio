@@ -462,6 +462,116 @@
   }
 
 
+  // Free email audit form (free-email-audit.html). Posts to a Google Apps
+  // Script web app that saves each request to a Google Sheet and emails a
+  // copy (see README). Until the web app URL is set as the form's action,
+  // it opens the visitor's email app with their details filled in.
+  function initAuditForm() {
+    const form = $('[data-audit-form]');
+    if (!form) return;
+    const submit = $('[data-audit-submit]', form);
+    const status = $('[data-audit-status]', form);
+    const done = $('[data-audit-done]');
+    const doneTitle = $('[data-audit-done-title]');
+    const doneText = $('[data-audit-done-text]');
+    const required = $$('.field__input[required]', form);
+    const fallbackEmail = form.dataset.fallbackEmail || '';
+    const endpoint = form.getAttribute('action') || '';
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let busy = false;
+
+    const emailLink = () => {
+      const a = document.createElement('a');
+      a.href = `mailto:${fallbackEmail}`;
+      a.textContent = fallbackEmail;
+      return a;
+    };
+
+    const setStatus = (text, isError = false) => {
+      status.textContent = text;
+      if (isError && fallbackEmail) status.append(emailLink(), '.');
+      status.classList.toggle('is-error', isError);
+    };
+
+    const check = (input) => {
+      const value = input.value.trim();
+      const invalid = !value || (input.type === 'email' && !emailPattern.test(value));
+      const field = input.closest('.field');
+      field.classList.toggle('is-invalid', invalid);
+      if (invalid) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+      $('.field__error', field).textContent = invalid ? input.dataset.error : '';
+      return invalid;
+    };
+
+    const showDone = (name, viaEmailApp) => {
+      const first = name.split(/\s+/)[0];
+      doneTitle.textContent = first ? `Thank you, ${first}.` : 'Thank you.';
+      if (viaEmailApp) {
+        doneText.textContent = 'Your email app should open with your request ready to send. If it doesn’t, email me at ';
+        doneText.append(emailLink(), '.');
+      }
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    };
+
+    required.forEach((input) => {
+      input.addEventListener('input', () => {
+        if (input.closest('.field').classList.contains('is-invalid')) check(input);
+      });
+      input.addEventListener('blur', () => { if (input.value.trim()) check(input); });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (busy) return;
+      const invalid = required.filter(check);
+      if (invalid.length) {
+        setStatus('');
+        invalid[0].focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      ['name', 'business', 'email'].forEach((key) => data.set(key, String(data.get(key) || '').trim()));
+      const name = data.get('name');
+
+      // No web app yet: hand over to the visitor's email app
+      if (!/^https:\/\//.test(endpoint)) {
+        const body = [`Name: ${name}`, `Business: ${data.get('business')}`, `Email: ${data.get('email')}`].join('\r\n');
+        window.location.href = `mailto:${fallbackEmail}?subject=${encodeURIComponent('Free email audit request')}&body=${encodeURIComponent(body)}`;
+        showDone(name, true);
+        return;
+      }
+
+      busy = true;
+      submit.setAttribute('aria-disabled', 'true');
+      setStatus('Sending…');
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
+      try {
+        // Form-encoded, so the browser sends it without a CORS preflight
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          body: new URLSearchParams(data),
+          signal: controller.signal,
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.ok !== true) throw new Error(json.error || `HTTP ${res.status}`);
+        setStatus('');
+        showDone(name, false);
+      } catch (err) {
+        setStatus('Sorry, that didn’t send. Please try again, or email me at ', true);
+      } finally {
+        clearTimeout(timer);
+        busy = false;
+        submit.setAttribute('aria-disabled', 'false');
+      }
+    });
+  }
+
+
   /* ------------------------------------------------------------------------
      Motion (needs GSAP)
      ------------------------------------------------------------------------ */
@@ -1058,6 +1168,7 @@
   initHeader();
   initAnchors();
   initEnquiry();
+  initAuditForm();
   initVideos();
   initYouTube();
   initCardVideos();

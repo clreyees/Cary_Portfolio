@@ -23,6 +23,7 @@ Search the project for these and swap them for the real thing:
 | Find | Where | Replace with |
 | --- | --- | --- |
 | `YOUR_ACCESS_KEY` | contact form, near the end of `index.html` and of every page in `work/` | Your free Web3Forms access key, so messages reach your inbox (see "Contact form" below) |
+| `YOUR_APPS_SCRIPT_URL` | audit form in `free-email-audit.html` | Your Google Apps Script web app URL, so audit requests are saved to your Google Sheet (see "Free email audit form" below) |
 | `Year` | Selected Work cards and case pages | The real years |
 | `CRM / Email case study` | cards 3 and 4, and `work/crm-email-case-study-01.html`, `-02.html` | Your CRM case studies |
 | Text in `[square brackets]` | case pages | Your own copy (these paragraphs are styled grey so you can spot them) |
@@ -59,6 +60,23 @@ Until the key is in, "Send message" opens the visitor's own email app with their
 The wording of the panel (heading, intro, labels, error messages and the thank-you note) is all in the `EDIT: CONTACT FORM` block in `index.html`. To open the form from another link or button, add `data-enquiry-open` to it.
 
 Each case study has its own copy of the form; on Breakthrough Global, "More" under Results opens it too. If you change the form's wording, change it on every page. To add the form to a new page, copy the whole `EDIT: CONTACT FORM` block to just after `</main>` on that page.
+
+### Free email audit form
+
+`free-email-audit.html` offers a free email audit. Visitors leave their full name, business and email; all three are required and the email address is checked. "Free email audit" under Projects on the home page links to it. The page ends with a "Your data" privacy notice (UK GDPR): keep it in line with what you actually do.
+
+Requests are saved to a Google Sheet that only you can open, and each one is also emailed to you. It's free and runs on your Google account; the code is in `tools/free-email-audit.gs`. To set it up (about five minutes):
+
+1. Create a new Google Sheet, for example "Free email audit requests".
+2. In the sheet, choose **Extensions > Apps Script**. Delete the sample code, paste in the whole of `tools/free-email-audit.gs` and save. To send the email copy somewhere else, change `NOTIFY_EMAIL` at the top.
+3. Choose **Deploy > New deployment**, pick **Web app** as the type, set **Execute as: Me** and **Who has access: Anyone**, then **Deploy** and allow access. "Anyone" only lets people send requests in; nobody else can open the sheet.
+4. Copy the web app URL (it ends in `/exec`) and paste it into `free-email-audit.html` in place of `YOUR_APPS_SCRIPT_URL`.
+5. To keep the "12 months" promise in the notice, open **Triggers** (the clock icon), add a trigger for `purgeOldRequests`, choose **Time-driven** and **Month timer**. It deletes requests older than 12 months.
+6. Publish, then send yourself a test request. A new tab called "Audit requests" appears in the sheet with the first one.
+
+If you change the script later, use **Deploy > Manage deployments**, edit the deployment and choose **New version**, so the URL stays the same.
+
+Until the URL is in, the button opens the visitor's own email app with their details filled in, addressed to the `data-fallback-email` on the form (cary@twelvex.co.uk). The page's wording is in its `EDIT:` blocks.
 
 ### Motion settings
 
