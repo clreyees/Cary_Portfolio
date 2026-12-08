@@ -1121,12 +1121,12 @@ html.has-cursor button { cursor: none; }
 /* A full email shown whole on a toned band, not cropped to the frame */
 .case-gallery__full .media.media--email {
   aspect-ratio: auto;
-  padding: clamp(32px, 6vw, 96px) var(--gutter);
+  padding: clamp(24px, 4vw, 56px) var(--gutter);
 }
 .media--email .media__inner { position: static; }
 .media.media--email img {
   display: block;
-  width: min(100%, 600px);
+  width: min(100%, 400px);
   height: auto;
   margin-inline: auto;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 16px 48px rgb(0 0 0 / 0.10);
