@@ -68,15 +68,22 @@
         <p class="lede case-hero__dek">Digital marketing for a fintech, with LinkedIn campaigns and email marketing at the centre of the role.</p>
       </header>
 
-      <!-- EDIT: lead image -->
-      <div class="case-lead media">
-        <div class="media__inner" data-parallax>
-          <img src="../assets/images/work-ooodles.webp"
-                   srcset="../assets/images/work-ooodles-600.webp 600w, ../assets/images/work-ooodles.webp 1200w"
-                   sizes="100vw" width="1200" height="1500"
-                   alt="Light and shadow falling across a flight of plaster steps" fetchpriority="high" decoding="async">
+      <!-- EDIT: lead image
+           The animated slideshow from the Ooodles & Champagne Dinner LinkedIn
+           post (a still for visitors who prefer reduced motion). 4:5, kept
+           whole and centred, no taller than the screen. -->
+      <div class="case-lead case-lead--45 media">
+        <div class="media__inner">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="../assets/images/work-ooodles-dinner-still.webp">
+            <img src="../assets/images/work-ooodles-dinner.webp"
+                 srcset="../assets/images/work-ooodles-dinner-480.webp 480w, ../assets/images/work-ooodles-dinner.webp 720w"
+                 sizes="(min-width: 640px) 86vh, 100vw" width="720" height="900"
+                 alt="Slideshow from the Ooodles &amp; Champagne Dinner LinkedIn post: guests around a long dinner table beneath a screen reading &ldquo;Welcome to the Ooodles &amp; Champagne Dinner&rdquo;" fetchpriority="high" decoding="async">
+          </picture>
         </div>
       </div>
+      <p class="case-lead__cap case-lead__cap--45 label label--muted">Fig. 01 / Ooodles &amp; Champagne Dinner</p>
 
       <div class="wrap">
         <!-- EDIT: project facts -->
@@ -146,7 +153,7 @@
                    alt="A plaster sphere on a low plinth, lit from the left" loading="lazy" decoding="async">
               </div>
             </div>
-            <figcaption class="label label--muted">Fig. 01 / Campaign creative</figcaption>
+            <figcaption class="label label--muted">Fig. 02 / Campaign creative</figcaption>
           </figure>
         </div>
         <div class="case-gallery__pair wrap">
@@ -159,7 +166,7 @@
                    alt="A steep flight of steps cut by a soft diagonal shadow" loading="lazy" decoding="async">
               </div>
             </div>
-            <figcaption class="label label--muted">Fig. 02 / LinkedIn ads</figcaption>
+            <figcaption class="label label--muted">Fig. 03 / LinkedIn ads</figcaption>
           </figure>
           <figure>
             <div class="media" data-reveal>
@@ -170,7 +177,7 @@
                    alt="Bands of shadow from three columns falling across a room" loading="lazy" decoding="async">
               </div>
             </div>
-            <figcaption class="label label--muted">Fig. 03 / Reporting</figcaption>
+            <figcaption class="label label--muted">Fig. 04 / Reporting</figcaption>
           </figure>
         </div>
       </section>

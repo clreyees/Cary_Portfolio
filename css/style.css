@@ -1019,6 +1019,17 @@ html.has-cursor button { cursor: none; }
   width: min(100%, calc(86svh * 4 / 3));
   margin-inline: auto;
 }
+/* A 4:5 lead image (a portrait social post): kept whole and centred,
+   no taller than the screen, with its caption on the same left edge */
+.case-lead--45 {
+  aspect-ratio: 4 / 5;
+  width: min(100%, calc(86svh * 4 / 5));
+  margin-inline: auto;
+}
+.case-lead__cap.case-lead__cap--45 {
+  width: min(100%, calc(86svh * 4 / 5));
+  padding-inline: clamp(0px, calc(var(--gutter) - (100vw - 86svh * 4 / 5) / 2), var(--gutter));
+}
 /* Its caption lines up with the video's left edge, and keeps the page
    gutter when the video runs edge to edge */
 .case-lead__cap {
