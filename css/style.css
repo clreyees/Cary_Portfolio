@@ -1026,6 +1026,7 @@ html.has-cursor button { cursor: none; }
   width: min(100%, calc(86svh * 4 / 5));
   margin-inline: auto;
 }
+.case-lead__link { display: block; }
 .case-lead__cap.case-lead__cap--45 {
   width: min(100%, calc(86svh * 4 / 5));
   padding-inline: clamp(0px, calc(var(--gutter) - (100vw - 86svh * 4 / 5) / 2), var(--gutter));

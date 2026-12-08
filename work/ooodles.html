@@ -71,9 +71,10 @@
       <!-- EDIT: lead image
            The animated slideshow from the Ooodles & Champagne Dinner LinkedIn
            post (a still for visitors who prefer reduced motion). 4:5, kept
-           whole and centred, no taller than the screen. -->
+           whole and centred, no taller than the screen. The image and the
+           caption link both open the post: change the URL in both places. -->
       <div class="case-lead case-lead--45 media">
-        <div class="media__inner">
+        <a class="media__inner case-lead__link" href="https://www.linkedin.com/posts/ooodles_smeleaders-leadersdinner-uktech-activity-7387490703741829120-NfHm" target="_blank" rel="noopener" data-cursor="view">
           <picture>
             <source media="(prefers-reduced-motion: reduce)" srcset="../assets/images/work-ooodles-dinner-still.webp">
             <img src="../assets/images/work-ooodles-dinner.webp"
@@ -81,9 +82,10 @@
                  sizes="(min-width: 640px) 86vh, 100vw" width="720" height="900"
                  alt="Slideshow from the Ooodles &amp; Champagne Dinner LinkedIn post: guests around a long dinner table beneath a screen reading &ldquo;Welcome to the Ooodles &amp; Champagne Dinner&rdquo;" fetchpriority="high" decoding="async">
           </picture>
-        </div>
+          <span class="sr-only"> (opens the LinkedIn post in a new tab)</span>
+        </a>
       </div>
-      <p class="case-lead__cap case-lead__cap--45 label label--muted">Fig. 01 / Ooodles &amp; Champagne Dinner</p>
+      <p class="case-lead__cap case-lead__cap--45 clip__cap label label--muted"><span>Fig. 01 / Ooodles &amp; Champagne Dinner</span> <a class="clip__link" href="https://www.linkedin.com/posts/ooodles_smeleaders-leadersdinner-uktech-activity-7387490703741829120-NfHm" target="_blank" rel="noopener">View on LinkedIn <span aria-hidden="true">&nearr;</span><span class="sr-only"> (opens in a new tab)</span></a></p>
 
       <div class="wrap">
         <!-- EDIT: project facts -->
