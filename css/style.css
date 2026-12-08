@@ -513,6 +513,8 @@ html.has-cursor button { cursor: none; }
   letter-spacing: -0.025em;
   white-space: nowrap;
 }
+/* A value in words rather than a number: smaller, and wraps onto two lines */
+.stat__value--words { font-size: clamp(40px, 3.8vw, 68px); line-height: 0.95; white-space: normal; text-wrap: balance; }
 /* A stat that's also a link (e.g. "More" opening the contact form) */
 .stat__link {
   display: inline-flex;
