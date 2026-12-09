@@ -538,7 +538,6 @@ html.has-cursor button { cursor: none; }
 @media (max-width: 899px) {
   .hero__stage { height: auto; min-height: 100vh; min-height: 100svh; }
   .hero__grid { grid-template-rows: auto auto auto 1fr; min-height: 100vh; min-height: 100svh; }
-  .hero__head-mid { display: none; }
   .hero__foot {
     grid-column: 1 / -1;
     grid-row: 3;
