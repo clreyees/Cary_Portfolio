@@ -859,13 +859,15 @@ html.has-cursor button { cursor: none; }
   row-gap: 56px;
 }
 .about__figure { grid-column: 1 / 6; }
-/* The portrait is a small circle, cropped on the face */
+/* The portrait is a small circle showing the whole photo, head to tie.
+   The photo's white background fills the rest of the circle. */
 .about__media {
   width: clamp(200px, 22vw, 320px);
   aspect-ratio: 1;
   border-radius: 50%;
+  background: #fff;
 }
-.about__media img { object-position: 50% 18%; }
+.about__media img { object-fit: contain; object-position: 50% 100%; }
 .about__link { display: block; }
 .about__link:focus-visible { outline-offset: -4px; }
 .about__figure figcaption { margin-top: 14px; }
