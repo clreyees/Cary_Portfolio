@@ -46,7 +46,7 @@ All content lives in the HTML. Every editable block starts with a comment that b
 
 ### Contact form
 
-"Contact me" opens a panel where visitors leave their full name, email and an optional message. It's in the hero and at the top of the contact list on every page. Name and email are required, and the email address is checked before anything is sent.
+"Contact me" opens a panel where visitors leave their full name, email and an optional message. It's in the hero on the home page. The contact list at the bottom of every page links straight to your email address instead. Name and email are required, and the email address is checked before anything is sent.
 
 Each message is saved to the "Contact messages" tab of your private Google Sheet, with the page it was sent from, and emailed to you. See "Forms" below to set it up.
 
