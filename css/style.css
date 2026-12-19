@@ -914,10 +914,22 @@ html.has-cursor button { cursor: none; }
 }
 .quotes__head {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px 16px;
   margin-bottom: clamp(28px, 3.5vw, 56px);
+}
+/* "What founders have said about me." Upright, so it reads apart from the
+   italic quotes below; the nav drops under it on phones. */
+.quotes__title {
+  flex: 1 1 18ch;
+  max-width: 16ch;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(36px, 4.4vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
 }
 .quotes__nav { display: flex; align-items: center; gap: 10px; }
 .quotes__count { margin-right: 8px; font-variant-numeric: tabular-nums; }

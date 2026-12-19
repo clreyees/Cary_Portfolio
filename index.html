@@ -529,9 +529,9 @@
         <!-- EDIT: testimonials. A sideways-scrolling row, one quote per <li>.
              Add a <figcaption class="label"> after the blockquote to credit
              someone, and update the total in the counter (/ 02). -->
-        <div class="quotes" data-quotes data-fade>
+        <div class="quotes" data-quotes data-fade role="region" aria-labelledby="quotes-title">
           <div class="quotes__head">
-            <p class="label">Testimonials</p>
+            <h2 class="quotes__title" id="quotes-title">What founders have <em>said</em> about me.</h2>
             <div class="quotes__nav">
               <p class="label label--muted quotes__count" aria-hidden="true"><span data-quotes-current>01</span> / 02</p>
               <button class="quotes__btn" type="button" data-quotes-prev aria-label="Previous testimonial"><span aria-hidden="true">&larr;</span></button>
