@@ -977,17 +977,10 @@ html.has-cursor button { cursor: none; }
 .contact :focus-visible { outline-color: var(--paper); }
 .contact ::selection { background: var(--paper); color: var(--ink); }
 
-.contact__title { margin-top: clamp(64px, 9vw, 160px); }
-.contact__lede {
-  margin-top: clamp(32px, 4vw, 56px);
-  max-width: 22em;
-  font-family: var(--font-serif);
-  font-size: var(--fs-lede);
-  line-height: 1.12;
-}
+.contact__title { margin-top: clamp(64px, 9vw, 160px); text-wrap: balance; }
 
 .contact__links {
-  margin-top: clamp(72px, 9vw, 140px);
+  margin-top: clamp(32px, 4vw, 56px);
   border-top: 1px solid var(--dark-rule);
 }
 .contact__link {
