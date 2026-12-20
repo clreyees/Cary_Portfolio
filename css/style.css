@@ -919,7 +919,7 @@ html.has-cursor button { cursor: none; }
   gap: 20px 16px;
   margin-bottom: clamp(28px, 3.5vw, 56px);
 }
-/* "What founders have said about me." Upright, so it reads apart from the
+/* "Kind words." Upright, so it reads apart from the
    italic quotes below; the nav drops under it on phones. */
 .quotes__title {
   flex: 1 1 18ch;
